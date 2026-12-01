@@ -15,6 +15,19 @@ assert.equal(createHash('sha256').update(raw).digest('hex'),'0632c5335064c8eaeef
 const scenarios = JSON.parse(raw);
 const stage2 = scoreboard(finalFile);
 stage2.webFile = 'forecasts/singapore-stage2-scores-2026-12-01.json';
+if (stage2.resolvedWinner) {
+  const official = JSON.parse(fs.readFileSync(finalFile, 'utf8'));
+  const rows = JSON.parse(fs.readFileSync(path.join(path.dirname(finalFile), official.source.file), 'utf8'));
+  const decider = rows.find(m => m.round.startsWith('round 5') &&
+    snapshot.finalists.includes(m.leftTeam) && snapshot.finalists.includes(m.rightTeam));
+  assert(decider && decider.status === 'end');
+  const winnerOnLeft = decider.leftScore > decider.rightScore;
+  assert.equal(winnerOnLeft ? decider.leftTeam : decider.rightTeam, stage2.resolvedWinner);
+  stage2.decider = {
+    winner: stage2.resolvedWinner, loser: winnerOnLeft ? decider.rightTeam : decider.leftTeam,
+    winnerMaps: Math.max(decider.leftScore, decider.rightScore), loserMaps: Math.min(decider.leftScore, decider.rightScore)
+  };
+}
 
 assert.equal(Date.parse(scenarios.startsAt),Date.parse(schedules[2].firstMatchScheduledUtc));
 assert(Date.parse(snapshot.observedAt)<=Date.parse(scenarios.sealedAt) &&

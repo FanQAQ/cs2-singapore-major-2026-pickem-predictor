@@ -2,27 +2,27 @@
 
 ## Stage 3 预测
 
-北京时间 **12 月 1 日 21:55** 封存。NAVI 和 The MongolZ 争夺最后一个晋级名额时，模型用已经结束的 Stage 1 全部 33 场和 Stage 2 前 32 场分别算出两套十格。胜队会改变第三阶段的第 16 号种子，并改变 NiP 与 The One 的首轮对手。Stage 3 从 12 月 2 日 12:00 开打，全程 BO3。[打开第三阶段预测](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=3#picks) · [下载两种情景原件](dist/forecasts/singapore-stage3-scenarios-2026-12-01.json)
+**NAVI 以 2–1 击败 The MongolZ，以第 16 号种子晋级。** Stage 3 北京时间 12 月 2 日 12:00 开打，全程 BO3。下图是同一批参赛队的两种填法。它们选中相同的八支晋级队，只交换了全胜和普通晋级中的四个位置。[打开第三阶段预测](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=3#picks)
 
-![NAVI 晋级时的第三阶段预测](docs/images/singapore-stage3.png)
+![热门换位预测：MOUZ、Vitality 填 3–0，NiP、Astralis 填 0–3](docs/images/singapore-stage3-sweep.png)
 
-**NAVI 晋级**　3–0 填 **Aurora、FUT**；普通晋级填 **MOUZ、Vitality、FURIA、Spirit、BetBoom、Falcons**；0–3 填 **NiP、Astralis**。
+**图 1 · 热门换位。** 3–0 填 **MOUZ、Vitality**。普通晋级填 FURIA、Aurora、Spirit、BetBoom、Falcons、FUT。0–3 填 **NiP、Astralis**。MOUZ、Vitality 的模拟全胜率为 21.7%、22.5%，是所选八支晋级队中最高的两支。[查看热门换位](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=3&allocation=sweep#picks)
 
-![The MongolZ 晋级时的第三阶段预测](docs/images/singapore-stage3-mongolz.png)
+![正式封存预测：Aurora、FUT 填 3–0，NiP、Astralis 填 0–3](docs/images/singapore-stage3.png)
 
-**The MongolZ 晋级**　前八个位置相同。0–3 填 **NiP、The MongolZ**。两套正式分支在主种子的独立模拟中，整卡至少命中五格的概率分别为 **13.44%** 和 **15.41%**。
+**图 2 · 正式封存预测。** 3–0 填 **Aurora、FUT**。普通晋级填 MOUZ、Vitality、FURIA、Spirit、BetBoom、Falcons。0–3 填 **NiP、Astralis**。这套分组填法参考往届直邀队和上阶段晋级队在同组实力排名下的成绩。项目赛后按这份原件计分。[查看正式分组](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=3#picks) · [下载封存原件](dist/forecasts/singapore-stage3-scenarios-2026-12-01.json)
 
-**如果把 Vitality、MOUZ 填到 3–0 呢？** 网页可以一键把这两队与 Aurora、FUT 对调。八个晋级候选与两个全败位相同，每个分支另用三组共 36,000 条模拟路径检验。按同一批路径比较，NAVI 晋级时过关率由 **13.38% 升至 15.19%**，蒙古队晋级时由 **14.88% 升至 16.33%**。在三届旧 Major 按各届模拟全胜概率取前二，实际过关从 2/3 届变为 1/3 届，原封存仍作为正式计分依据。[查看热门队换位](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=3&allocation=sweep#picks) · [逐种子和逐届核验](singapore_stage3/sweep-slots.json)
+**哪套更容易中五格？** 在新加坡实际阵容的 36,000 次模拟中，让两套预测经历相同的赛果，热门换位有 **15.19%** 达到五格，封存分组有 **13.38%**。换位在三组随机种子下均占优。按同一规则回放以往三届 Stage 3，封存分组有两届过关，热门换位有一届过关，差在科隆的一格。[逐种子和逐届结果](singapore_stage3/sweep-slots.json)
 
-**前两阶段的比赛起了什么作用？** FUT 在第二阶段三战全胜，面对这三个对手原先预计拿 1.87 胜，因此模型调高了它的单场胜率。对每个分支固定参赛队和种子，加入前两阶段表现后，部分队伍的胜率改变，最终十格与不加状态修正的对照相同。网页沿用先前选定的 Stage 3 填法，将直邀队和晋级队分开，参考往届同组相近实力队伍的成绩。NiP 虽然前两个阶段打出 3–0、3–1，仍被该填法分进全败位；NAVI 晋级的分支里，其模拟全败概率只有 **12.5%**。[方法与逐队依据](singapore_stage3/README.md)
+**用了哪些比赛？** 12 月 1 日 21:55（北京时间）封存时，模型已录入 Stage 1 全部 33 场和 Stage 2 前 32 场，并预先按末场两种胜负计算阵容。NAVI 的胜利确定了采用哪份原件。FUT 在 Stage 2 原本预计拿 1.87 胜，实际三战全胜，模型把它在 Stage 3 首轮击败 MOUZ 的概率从 40.9% 调到 45.7%。[数据来源与逐队计算](singapore_stage3/README.md)
 
-**前两阶段计分。** Stage 1 的 A 为 **5/10**，B 为 **3/10**。Stage 2 的 A、B 都已命中 FUT 的 3–0，The One、Astralis、NiP 的普通晋级，以及 Lynn Vision 的 0–3。NAVI 晋级时两张都是 6/10，The MongolZ 晋级时两张都是 5/10。[Stage 1 逐格成绩](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=1#picks) · [Stage 2 逐格成绩](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=2#picks) · [PGL 第二阶段赛果](https://news.pglesports.com/api/groupStageEndpoint?stage=2)
+**新加坡前两阶段的实际成绩。** Stage 1 的 A 命中 **5/10**，B 命中 **3/10**。Stage 2 的 A、B 都命中 **6/10**。两份都选中了 FUT 的 3–0，The One、NAVI、Astralis、NiP 的普通晋级，以及 Lynn Vision 的 0–3。[Stage 1 逐格成绩](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=1#picks) · [Stage 2 逐格成绩](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=2#picks) · [PGL 第二阶段赛果](https://news.pglesports.com/api/groupStageEndpoint?stage=2)
 
-## 新加坡 Stage 2 赛前预测
+## 新加坡 Stage 2 封存预测与成绩
 
-![新加坡 Stage 2 预测，FUT 和 Nemiga 全胜，Lynn Vision 和 100 Thieves 全败](docs/images/singapore-stage2.png)
+![新加坡 Stage 2 正式预测 A，六个位置命中，四个位置落空](docs/images/singapore-stage2-scored.png)
 
-**11 月 27 日 23:07（北京时间）封存。** 首轮于 11 月 28 日 12:00 开打。网页保留第二阶段的十格选择、逐格成绩和全部 16 队的赛前战绩概率。[打开 Stage 2](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=2#picks) · [下载赛前预测](dist/forecasts/singapore-stage2-2026-11-27.json)
+**方案 A · 6/10 过关。** 全胜、普通晋级、全败分别命中 **1/2、4/6、1/2**。B 将普通晋级位中的 PARIVISION 换成 G2，最终也是 6/10。11 月 27 日 23:07（北京时间）封存的 A 如下。[逐格成绩与 B 预测](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=2#picks) · [下载赛前预测](dist/forecasts/singapore-stage2-2026-11-27.json)
 
 | 3–0 全胜 | 3–1 或 3–2 普通晋级 | 0–3 全败 |
 | --- | --- | --- |
@@ -76,6 +76,6 @@
 | Stage 2 · 同五届 | **4/5** | **25/50** |
 | Stage 3 · 奥斯汀、布达佩斯、科隆 | **2/3** | **13/30** |
 
-**首阶段当时为什么推荐 A？** B 在五届 Stage 1 回放中过了 4/5 届、命中 28/50 格。多过的一届是上海，A 中 4 格、B 中 6 格，科隆两份都中 4 格。在额外留出的 EPL S23 首阶段，两份都只中 3 格。上表五届已参与开发，新加坡作为独立赛前预测单列，此次 A 中 5 格、B 中 3 格。Stage 2 行的 4/5 是既有策略在历史赛事的成绩，补入各届已结束的 Stage 1 逐场表现后，三组种子的五届回放仍为 4/5 届、25/50 格。新加坡本届的实际分数待 Stage 2 完赛后计算。[同届数据迁移复核](singapore_stage2/historical.json)[逐届对照](stage_transfer/README.md) · [EPL 留出检验](stage1_holdout/README.md) · [Stage 3 分组填法复核](final_card/group_audit/RESULTS.md)
+**首阶段当时为什么推荐 A？** B 在五届 Stage 1 回放中过了 4/5 届、命中 28/50 格。多过的一届是上海，A 中 4 格、B 中 6 格，科隆两份都中 4 格。在额外留出的 EPL S23 首阶段，两份都只中 3 格。上表五届已参与开发，新加坡作为独立赛前预测单列，此次 A 中 5 格、B 中 3 格。Stage 2 行的 4/5 是既有策略在历史赛事的成绩，补入各届已结束的 Stage 1 逐场表现后，三组种子的五届回放仍为 4/5 届、25/50 格。新加坡 Stage 2 的赛前预测 A、B 最终均命中 6/10。[同届数据迁移复核](singapore_stage2/historical.json) · [逐届对照](stage_transfer/README.md) · [EPL 留出检验](stage1_holdout/README.md) · [Stage 3 分组填法复核](final_card/group_audit/RESULTS.md)
 
 离线使用可下载网页版，解压后打开 `index.html`；源码仓库的入口是 `dist/index.html`。原创代码与技术文档使用 MIT 许可，队标及第三方数据的来源另列。[下载离线网页版](https://github.com/FanQAQ/cs2-singapore-major-2026-pickem-predictor/releases/latest/download/fangos-lab-offline.zip) · [项目与复算说明](PROJECT-NOTES.md) · [MIT 许可](LICENSE) · [第三方署名](THIRD_PARTY.md)

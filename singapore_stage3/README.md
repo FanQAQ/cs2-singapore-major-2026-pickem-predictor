@@ -1,11 +1,13 @@
-# 新加坡 Stage 3 · 两种末场结果下的预测
+# 新加坡 Stage 3 · NAVI 晋级后的预测
 
-12 月 1 日北京时间 21:52，PGL 已确认 Stage 2 的前 32 场。此时 Nemiga 和 100 Thieves 已晋级，NAVI 对 The MongolZ 的系列赛仍在进行。以下两份条件预测于北京时间 21:55:59 一起封存。每份只假定指定队赢下这场 BO3，未使用局中比分、地图分差或任何 Stage 3 结果。[32 场输入](results-input.json) · [PGL 赛果](https://news.pglesports.com/api/groupStageEndpoint?stage=2) · [完整预测与两套胜率矩阵](scenarios.json)
+12 月 1 日，NAVI 在 Stage 2 末场以 **2–1** 击败 The MongolZ，以 **3–2** 晋级，成为 Stage 3 第 16 号种子。Stage 2 两份封存预测各命中 **6/10**。分组正式预测与热门换位对照在实际阵容下的十格如下。[官方赛果快照](../forecast_archive/prospective/results/pgl-stage2-2026-12-01.json) · [Stage 2 逐格成绩](../dist/forecasts/singapore-stage2-scores-2026-12-01.json)
 
-| 末场晋级队 | 3–0 | 3–1 或 3–2 | 0–3 | 主种子独立模拟过关率 |
+| 填法 | 3–0 | 3–1 或 3–2 | 0–3 | 三组模拟平均过关率 |
 | --- | --- | --- | --- | ---: |
-| NAVI | Aurora、FUT | MOUZ、Vitality、FURIA、Spirit、BB TEAM、Falcons | NiP、Astralis | 13.44% |
-| The MongolZ | Aurora、FUT | MOUZ、Vitality、FURIA、Spirit、BB TEAM、Falcons | NiP、The MongolZ | 15.41% |
+| 分组 · 正式封存 | Aurora、FUT | MOUZ、Vitality、FURIA、Spirit、BB TEAM、Falcons | NiP、Astralis | 13.38% |
+| 热门换位 | MOUZ、Vitality | FURIA、Aurora、Spirit、BB TEAM、Falcons、FUT | NiP、Astralis | 15.19% |
+
+**预测时间与计分。** 北京时间 12 月 1 日 21:52，PGL 已确认 Stage 2 的前 32 场。NAVI 对 The MongolZ 的比赛仍在进行，两种胜负下的分组预测于 21:55:59 一起封存，每份仅假定对应队伍赢下末场。系列赛结束后采用 NAVI 分支，赛后据此计分。蒙古队晋级的假设保存在原文件中，供复现实验。[32 场输入](results-input.json) · [两种情景的封存原件](scenarios.json) · [换位计算](sweep-slots.json)
 
 ## 如何用前两阶段的比赛
 
@@ -29,8 +31,8 @@ Stage 3 全部打 BO3，首轮按种子上下半区相配，后续按该届瑞�
 
 | Stage 2 末场晋级队 | 原分组 ≥5/10 | 热门换位 ≥5/10 | 差值 |
 | --- | ---: | ---: | ---: |
-| NAVI | 13.38% | 15.19% | +1.82 个百分点 |
-| The MongolZ | 14.88% | 16.33% | +1.45 个百分点 |
+| NAVI（实际晋级） | 13.38% | 15.19% | +1.82 个百分点 |
+| The MongolZ（赛前假设） | 14.88% | 16.33% | +1.45 个百分点 |
 
 三组种子中两个分支的过关率都向上。按同一换位规则重放旧赛事，奥斯汀、布达佩斯、科隆分别从 5、3、5 格变为 5、3、4 格。网页提供这套换位方案供提交前比较，赛后正式成绩沿用最初的封存。每格的实际贡献取决于其他九格是否已经命中四格，所以单队全胜概率的排序也不能保证整张预测最优。[逐种子、逐届分数与固定八队的 28 种分配实验](sweep-slots.json)
 

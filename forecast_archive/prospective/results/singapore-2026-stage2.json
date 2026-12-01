@@ -1,0 +1,206 @@
+{
+  "edition": "singapore-2026",
+  "stage": 2,
+  "endAt": "2026-12-01T15:05:59Z",
+  "teamOrder": [
+    "FUT ESPORTS",
+    "Nemiga Gaming",
+    "G2 Esports",
+    "The One",
+    "Natus Vincere",
+    "Astralis",
+    "The MongolZ",
+    "MIBR",
+    "FlyQuest",
+    "Ninjas in Pyjamas",
+    "Liquid",
+    "Eternal Fire",
+    "PARIVISION",
+    "Imperial",
+    "Lynn Vision",
+    "100 Thieves"
+  ],
+  "source": {
+    "kind": "results",
+    "url": "https://news.pglesports.com/api/groupStageEndpoint?stage=2",
+    "publishedAt": "2026-12-01T15:05:59Z",
+    "file": "pgl-stage2-2026-12-01.json"
+  },
+  "rounds": [
+    [
+      {
+        "winner": "FUT ESPORTS",
+        "loser": "FlyQuest",
+        "bestOf": 1
+      },
+      {
+        "winner": "The MongolZ",
+        "loser": "Lynn Vision",
+        "bestOf": 1
+      },
+      {
+        "winner": "Astralis",
+        "loser": "Imperial",
+        "bestOf": 1
+      },
+      {
+        "winner": "Ninjas in Pyjamas",
+        "loser": "Nemiga Gaming",
+        "bestOf": 1
+      },
+      {
+        "winner": "G2 Esports",
+        "loser": "Liquid",
+        "bestOf": 1
+      },
+      {
+        "winner": "The One",
+        "loser": "Eternal Fire",
+        "bestOf": 1
+      },
+      {
+        "winner": "Natus Vincere",
+        "loser": "PARIVISION",
+        "bestOf": 1
+      },
+      {
+        "winner": "100 Thieves",
+        "loser": "MIBR",
+        "bestOf": 1
+      }
+    ],
+    [
+      {
+        "winner": "G2 Esports",
+        "loser": "Ninjas in Pyjamas",
+        "bestOf": 1
+      },
+      {
+        "winner": "Nemiga Gaming",
+        "loser": "Lynn Vision",
+        "bestOf": 1
+      },
+      {
+        "winner": "The One",
+        "loser": "The MongolZ",
+        "bestOf": 1
+      },
+      {
+        "winner": "Liquid",
+        "loser": "Eternal Fire",
+        "bestOf": 1
+      },
+      {
+        "winner": "FUT ESPORTS",
+        "loser": "100 Thieves",
+        "bestOf": 1
+      },
+      {
+        "winner": "MIBR",
+        "loser": "Imperial",
+        "bestOf": 1
+      },
+      {
+        "winner": "Astralis",
+        "loser": "Natus Vincere",
+        "bestOf": 1
+      },
+      {
+        "winner": "FlyQuest",
+        "loser": "PARIVISION",
+        "bestOf": 1
+      }
+    ],
+    [
+      {
+        "winner": "Nemiga Gaming",
+        "loser": "100 Thieves",
+        "bestOf": 1
+      },
+      {
+        "winner": "Ninjas in Pyjamas",
+        "loser": "MIBR",
+        "bestOf": 1
+      },
+      {
+        "winner": "Natus Vincere",
+        "loser": "Liquid",
+        "bestOf": 1
+      },
+      {
+        "winner": "The MongolZ",
+        "loser": "FlyQuest",
+        "bestOf": 1
+      },
+      {
+        "winner": "G2 Esports",
+        "loser": "The One",
+        "bestOf": 3
+      },
+      {
+        "winner": "Eternal Fire",
+        "loser": "Lynn Vision",
+        "bestOf": 3
+      },
+      {
+        "winner": "FUT ESPORTS",
+        "loser": "Astralis",
+        "bestOf": 3
+      },
+      {
+        "winner": "PARIVISION",
+        "loser": "Imperial",
+        "bestOf": 3
+      }
+    ],
+    [
+      {
+        "winner": "The One",
+        "loser": "Nemiga Gaming",
+        "bestOf": 3
+      },
+      {
+        "winner": "MIBR",
+        "loser": "Liquid",
+        "bestOf": 3
+      },
+      {
+        "winner": "Astralis",
+        "loser": "The MongolZ",
+        "bestOf": 3
+      },
+      {
+        "winner": "FlyQuest",
+        "loser": "Eternal Fire",
+        "bestOf": 3
+      },
+      {
+        "winner": "Ninjas in Pyjamas",
+        "loser": "Natus Vincere",
+        "bestOf": 3
+      },
+      {
+        "winner": "100 Thieves",
+        "loser": "PARIVISION",
+        "bestOf": 3
+      }
+    ],
+    [
+      {
+        "winner": "Nemiga Gaming",
+        "loser": "MIBR",
+        "bestOf": 3
+      },
+      {
+        "winner": "100 Thieves",
+        "loser": "FlyQuest",
+        "bestOf": 3
+      },
+      {
+        "winner": "Natus Vincere",
+        "loser": "The MongolZ",
+        "bestOf": 3
+      }
+    ]
+  ]
+}

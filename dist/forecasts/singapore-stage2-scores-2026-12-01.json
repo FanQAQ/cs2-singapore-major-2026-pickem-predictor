@@ -4,9 +4,9 @@
     "3-2",
     "3-0",
     "3-1",
-    "2-2",
+    "3-2",
     "3-1",
-    "2-2",
+    "2-3",
     "2-3",
     "2-3",
     "3-1",
@@ -17,9 +17,9 @@
     "0-3",
     "3-2"
   ],
-  "resolvedWinner": null,
+  "resolvedWinner": "Natus Vincere",
   "source": "https://news.pglesports.com/api/groupStageEndpoint?stage=2",
-  "asOf": "2026-12-01T13:52:54Z",
+  "asOf": "2026-12-01T15:05:59Z",
   "alternatives": [
     {
       "winner": "Natus Vincere",
@@ -69,6 +69,12 @@
     }
   ],
   "webFile": "forecasts/singapore-stage2-scores-2026-12-01.json",
+  "decider": {
+    "winner": "Natus Vincere",
+    "loser": "The MongolZ",
+    "winnerMaps": 2,
+    "loserMaps": 1
+  },
   "teamOrder": [
     "FUT ESPORTS",
     "Nemiga Gaming",

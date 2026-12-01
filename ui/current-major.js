@@ -72,8 +72,13 @@
     const third=stage===3, workspace=byId('workspace');
     const research=latest?.scenarios, results=latest?.stage2;
     const alternatives=research?.scenarios||[];
-    const preferred=new URL(location.href).searchParams.get('winner');
-    const branch=alternatives.find(b=>b.winner===preferred)||alternatives.find(b=>b.winner===results?.resolvedWinner)||alternatives[0];
+    const url=new URL(location.href);
+    const winner=results?.resolvedWinner||url.searchParams.get('winner');
+    const branch=alternatives.find(b=>b.winner===winner)||alternatives[0];
+    if(third && results.resolvedWinner && url.searchParams.has('winner')){
+      url.searchParams.delete('winner');
+      history.replaceState(history.state,'',url.href);
+    }
     const f=third?branch:data.stage2, teams=f.teams.map(t=>t.name);
     const sweeps=third?globalThis.SingaporeSweep?.branches:null;
     const sweep=sweeps?.find(row=>row.winner===f.winner);
@@ -96,7 +101,9 @@
       const badge=src?'<img class="team-logo" alt="" src="'+esc(src)+'">':'<span class="team-initial" aria-hidden="true">'+esc(name.slice(0,2).toUpperCase())+'</span>';
       return '<span class="team-ident">'+badge+'<span class="team-text">'+esc(name)+'</span></span>';
     }
-    const summary=esc(third?research.methodSummary:f.methodSummary);
+    const summary=esc(third && results.resolvedWinner
+      ? '模型用 11 月 2 日 Valve 积分、赛前比赛和赛会首发估计实力，再按同一选手核心在前两阶段的实际胜负与赛前预期之差修正。按本届 16 队种子模拟全 BO3 瑞士轮，得出各队全胜、普通晋级和全败的概率。'
+      : third?research.methodSummary:f.methodSummary);
     let locks=[],left=0,right=8,manual=null,scenarioResult=null;
     let secondView='A';
     const slots=()=>manual||scenarioResult?.card||baseSlots(f);
@@ -104,13 +111,11 @@
     const view=()=>['bracket','duel','verify'].includes(location.hash.slice(1))?location.hash.slice(1):'picks';
     function options(exclude){return teams.map((t,i)=>i===exclude?'':'<option value="'+i+'">'+esc(t)+'</option>').join('');}
     function branchPicker(){
-      const actual=results.resolvedWinner;
       const buttons=alternatives.map(row=>{
         const active=row===f;
-        const note=actual?(row.winner===actual?'实际晋级':'假设对照'):'条件预测';
-        return '<button type="button" data-major-winner="'+esc(row.winner)+'" aria-pressed="'+active+'"><b>'+esc(opponent(row.winner))+' 晋级</b><small>'+note+'</small></button>';
+        return '<button type="button" data-major-winner="'+esc(row.winner)+'" aria-pressed="'+active+'"><b>'+esc(opponent(row.winner))+' 晋级</b><small>条件预测</small></button>';
       }).join('');
-      const expl=actual?'Stage 2 末场由 '+esc(opponent(actual))+' 获胜。可切换查看另一种结局下的预测。':'截至北京时间 '+esc(sealDate(results.asOf))+'，末场胜者待确认。选择晋级队，查看对应预测。';
+      const expl='截至北京时间 '+esc(sealDate(results.asOf))+'，末场胜者待确认。选择晋级队，查看对应预测。';
       return '<section class="panel major-branch-panel"><div><h2>Stage 2 末场结果</h2><p>'+expl+'</p></div><div class="major-branches" role="group" aria-label="选择晋级情景">'+buttons+'</div></section>';
     }
     function scoreSecond(){
@@ -136,9 +141,13 @@
         return '<div class="ticket-team result-team">'+team(i)+'<span class="pick-outcome '+mark+'">'+({hit:'✓ 命中',miss:'× 落空',pending:'待定'}[mark])+' · '+displayRecord(results.records[i])+'</span></div>';
       });
       const verdict=totals.hit>=5?'已过关':totals.hit+totals.pending<5?'未过关':'过关待定';
+      const breakdown=results.resolvedWinner?['3–0','普通晋级','0–3'].map((label,k)=>{
+        const indices=card.flatMap((slot,i)=>slot===k?[i]:[]);
+        return label+' '+indices.filter(i=>outcome(i,k)==='hit').length+'/'+indices.length;
+      }).join(' · '):'';
       return '<section class="panel ticket archive-ticket"><div class="ticket-head"><div><h2>Stage 2 封存预测成绩</h2><p>11 月 27 日赛前封存 · '+(results.resolvedWinner?'全部赛果已确认':'按已完赛场次计分')+'</p></div><strong class="score-verdict">'+verdict+' · '+totals.hit+'/10</strong></div>'+
         '<div class="major-score-tabs" role="group" aria-label="切换 Stage 2 封存预测">'+tabs+'</div>'+grid+
-        '<div class="ticket-foot"><span>普通晋级只计 3–1 和 3–2。</span><a href="'+esc(results.webFile||download)+'" download>下载'+(results.webFile?'逐格计分':'赛前预测')+'</a></div></section>';
+        '<div class="ticket-foot"><span>'+(breakdown||'普通晋级只计 3–1 和 3–2。')+'</span><a href="'+esc(results.webFile||download)+'" download>下载'+(results.webFile?'逐格计分':'赛前预测')+'</a></div></section>';
     }
     function duel(){
       const evidence=[left,right].map(i=>{
@@ -181,11 +190,11 @@
       if(third){
         const other=alternatives.find(b=>b.winner!==f.winner);
         const selected=(b,k)=>b.teams.filter((_,i)=>baseSlots(b)[i]===k).map(t=>t.name);
-        const changed=labels.map((label,k)=>{
+        const changed=other && !results.resolvedWinner?labels.map((label,k)=>{
           const previous=selected(other,k),now=selected(f,k);
           const added=now.filter(t=>!previous.includes(t)),removed=previous.filter(t=>!now.includes(t));
           return added.length?'<li><b>'+label+'</b>　'+esc(removed.join('、'))+' → '+esc(added.join('、'))+'</li>':'';
-        }).join('');
+        }).join(''):'';
         const changes=f.card.filter((slot,i)=>slot!==f.baseCard[i]).length;
         const priorDiff=f.teams.map((t,i)=>({name:t.name,delta:f.probabilities[i][0]+f.probabilities[i][1]-f.baseProbabilities[i][0]-f.baseProbabilities[i][1]}))
           .sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta))[0];
@@ -195,14 +204,16 @@
           '的 3–0 概率最高。三组独立模拟让两套填法走相同的瑞士轮路径，封存分组填法的平均过关率为 '+pct(sweep.officialPass)+'，把这两队换入全胜位后为 '+pct(sweep.pass)+'。</p>':'';
         aside.innerHTML='<div class="history-heading"><h2 id="history-title">这份预测怎么选</h2></div><div class="panel-body"><p>'+summary+'</p>'+
           comparison+
-          '<h3>与 '+esc(opponent(other.winner))+' 晋级相比</h3>'+(changed?'<ul class="major-changes">'+changed+'</ul>':'<p>两种情景的十格相同。</p>')+
-          '<h3>前两阶段的影响</h3><p>固定本分支名单和种子，加入本届表现后，封存分组填法'+(changes?'有 '+changes+' 支队伍的位置变化。':'的十格选择相同。')+esc(priorDiff.name)+' 的模拟晋级概率'+(priorDiff.delta>=0?'上调':'下调')+' '+(100*Math.abs(priorDiff.delta)).toFixed(1)+' 个百分点。</p>'+
+          (other && !results.resolvedWinner?'<h3>与 '+esc(opponent(other.winner))+' 晋级相比</h3>'+(changed?'<ul class="major-changes">'+changed+'</ul>':'<p>两种情景的十格相同。</p>'):'')+
+          '<h3>前两阶段的影响</h3><p>固定参赛名单和种子，加入本届表现后，封存分组填法'+(changes?'有 '+changes+' 支队伍的位置变化。':'的十格选择相同。')+esc(priorDiff.name)+' 的模拟晋级概率'+(priorDiff.delta>=0?'上调':'下调')+' '+(100*Math.abs(priorDiff.delta)).toFixed(1)+' 个百分点。</p>'+
           '<details class="major-allocation"><summary>同一套胜率，换填法会怎样？</summary><p>主种子独立验证中，分组填法的模拟过关率为 '+pct(fixed.withStages.pass)+'，旧版普通填法为 '+pct(fixed.standardAllocation.pass)+'。两份结果使用相同的对局胜率和模拟路径。</p></details>'+
           '<div class="major-history-links"><a href="'+stageURL(1)+'">Stage 1 实际命中</a><a href="'+stageURL(2)+'">Stage 2 封存成绩</a></div></div>';
         return;
       }
       if(results){
-        const finish=results.resolvedWinner?'胜者为 '+esc(opponent(results.resolvedWinner))+'。':'NAVI 与 The MongolZ 的胜负决定最后一席。';
+        const decider=results.decider;
+        const finish=decider?esc(opponent(decider.winner))+' 以 '+esc(decider.winnerMaps)+'–'+esc(decider.loserMaps)+' 击败 '+esc(opponent(decider.loser))+'，拿到最后一个晋级名额。':
+          results.resolvedWinner?'胜者为 '+esc(opponent(results.resolvedWinner))+'。':'NAVI 与 The MongolZ 的胜负决定最后一席。';
         const conditions=(results.alternatives||[]).filter(a=>!results.resolvedWinner||a.winner===results.resolvedWinner).map(a=>
           '<li>'+esc(opponent(a.winner))+' 晋级 · A '+a.A+'/10，B '+a.B+'/10</li>').join('');
         aside.innerHTML='<div class="history-heading"><h2 id="history-title">Stage 2 末场与预测成绩</h2></div><div class="panel-body"><p>'+finish+'</p><ul class="major-changes">'+conditions+'</ul><p>来源为 PGL 赛果，截至北京时间 '+esc(sealDate(results.asOf))+'。</p>'+
@@ -232,7 +243,7 @@
       document.querySelector('.history-sidebar').hidden=name!=='picks';
       for(const button of document.querySelectorAll('.workspace-tabs button'))button.setAttribute('aria-pressed',String(button.dataset.view===name));
       stagePicker(stage,name);
-      workspace.innerHTML=(third?branchPicker():'')+(name==='picks'?picks():name==='duel'?duel():name==='bracket'?board():verify());
+      workspace.innerHTML=(third&&!results.resolvedWinner?branchPicker():'')+(name==='picks'?picks():name==='duel'?duel():name==='bracket'?board():verify());
       if(name==='bracket')SwissBoard.mount(workspace);
       if(name==='duel'){byId('major-left').value=left;byId('major-right').value=right;}
       workspace.setAttribute('aria-busy','false');

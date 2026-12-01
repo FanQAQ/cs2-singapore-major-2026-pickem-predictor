@@ -1,6 +1,6 @@
 # 未来三个阶段的赛前封存与赛后评分
 
-新加坡 Stage 3 于北京时间 12 月 1 日 21:55 封存两种条件预测，使用首阶段全部 33 场和第二阶段已经结束的 32 场。末场只给两个获胜队各建一个假设，分支里保存完整种子、首轮对手、两两胜率和十格选择。取得正式 Stage 2 赛果后，`public-records.cjs` 只将实际晋级队对应的一张作为新加坡 Stage 3 的正式预测。Stage 3 完赛后，按既有格式写入 `forecast_archive/prospective/results/singapore-2026-stage3.json`，即可用 `node stage_goals/rolling.cjs` 对该分支计分。首轮与后续轮次均为 BO3。[两种分支原件](../forecast_archive/singapore-stage3-scenarios-2026-12-01.json)
+新加坡 Stage 3 于北京时间 12 月 1 日 21:55 封存两种条件预测，使用首阶段全部 33 场和第二阶段当时已结束的 32 场。Stage 2 末场 NAVI 以 2–1 击败 The MongolZ 后，`public-records.cjs` 已选中 NAVI 分支的封存分组预测。Stage 2 两份赛前预测均命中 6/10。Stage 3 完赛后，将官方结果写入 `forecast_archive/prospective/results/singapore-2026-stage3.json`，再运行 `node stage_goals/rolling.cjs` 即可计分。[Stage 2 官方结果归档](../forecast_archive/prospective/results/singapore-2026-stage2.json) · [两种分支的赛前原件](../forecast_archive/singapore-stage3-scenarios-2026-12-01.json)
 
 新加坡 Stage 3 的地图 ML 分栏研究以「只调 3–0」作为赛前指定的主要候选。16 队与上一阶段正式赛果齐备后，与另外两种填法一同封存。原卡与研究卡使用相同的截止约束，研究卡在首页单独列示，正式窗口按推荐原卡计分。[地图 ML 的输入、封存与评分](../ml_allocation/PROSPECTIVE.md)
 
