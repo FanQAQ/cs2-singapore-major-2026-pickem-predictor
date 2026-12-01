@@ -34,8 +34,8 @@ def players(roster):
     return frozenset('techno' if p == 'techno4k' else ALIAS.get(p, p) for p in normalized)
 
 
-def build():
-    schedule = read('stage_goals/singapore-schedule.json')['stages'][1]
+def build(stage_number=2):
+    schedule = read('stage_goals/singapore-schedule.json')['stages'][stage_number - 1]
     initial = read('datajob/stage_rosters.json')['singapore']
     direct = {t['team']: t['announcedStartingFive'] for t in schedule['directInvites']}
     announced = dict(initial, **direct)

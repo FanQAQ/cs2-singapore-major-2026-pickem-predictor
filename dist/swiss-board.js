@@ -24,7 +24,7 @@
     }).join('');
   }
 
-  function render({path, teamMarkup, teamNames}) {
+  function render({path, teamMarkup, teamNames,allBo3=false}) {
     const known = new Map(path.rounds.map(r=>[r.number,r]));
     // Only already pinned results supply entrants to an unpaired record group.
     const incoming = new Map();
@@ -57,7 +57,7 @@
       const status = round ? (completed===total?'已完成':completed+'/'+total+' 已选') : '待配对';
       const groups = layout.map(([w,l,capacity])=>{
         const id = groupId(n,w,l);
-        const format = w===2||l===2?'BO3':'BO1';
+        const format = allBo3||w===2||l===2?'BO3':'BO1';
         let contents;
         if (round) {
           contents = round.matches.map((m,i) => {

@@ -1,0 +1,262 @@
+{
+  "pointsAsOf": "2026-11-02",
+  "trainingSeries": 948,
+  "teams": {
+    "Aurora Gaming": {
+      "roster": [
+        "XANTARES",
+        "woxic",
+        "Wicadia",
+        "Jimpphat",
+        "kyxsan"
+      ],
+      "points": 1860,
+      "vrsRank": 4,
+      "vrsTeam": "Aurora",
+      "vrsRoster": [
+        "Jimpphat",
+        "kyxsan",
+        "Wicadia",
+        "woxic",
+        "XANTARES"
+      ],
+      "coreOverlap": 5,
+      "region": "europe",
+      "depth": 1742.5,
+      "profile": {
+        "form": 0.08306190384,
+        "strong": 0.06795695432,
+        "weak": 0.08149212406,
+        "round": -0.01788666273,
+        "n": 29,
+        "ns": 4,
+        "nw": 6,
+        "nRound": 21
+      }
+    },
+    "BB TEAM": {
+      "roster": [
+        "Magnojez",
+        "Boombl4",
+        "S1ren",
+        "zorte",
+        "d1Ledez"
+      ],
+      "points": 1786,
+      "vrsRank": 6,
+      "vrsTeam": "BETBOOM",
+      "vrsRoster": [
+        "Boombl4",
+        "d1Ledez",
+        "Magnojez",
+        "S1ren",
+        "zorte"
+      ],
+      "coreOverlap": 5,
+      "region": "europe",
+      "depth": 1742.5,
+      "profile": {
+        "form": 0.04064032889,
+        "strong": 0.19426586347,
+        "weak": 0.0,
+        "round": 0.01733669012,
+        "n": 19,
+        "ns": 2,
+        "nw": 0,
+        "nRound": 16
+      }
+    },
+    "FURIA": {
+      "roster": [
+        "yuurih",
+        "KSCERATO",
+        "FalleN",
+        "molodoy",
+        "YEKINDAR"
+      ],
+      "points": 1912,
+      "vrsRank": 3,
+      "vrsTeam": "FURIA",
+      "vrsRoster": [
+        "FalleN",
+        "KSCERATO",
+        "molodoy",
+        "YEKINDAR",
+        "yuurih"
+      ],
+      "coreOverlap": 5,
+      "region": "americas",
+      "depth": 1477.5,
+      "profile": {
+        "form": 0.07175206518,
+        "strong": 0.0,
+        "weak": 0.126849975,
+        "round": 0.01509525932,
+        "n": 37,
+        "ns": 0,
+        "nw": 9,
+        "nRound": 26
+      }
+    },
+    "Legacy": {
+      "roster": [
+        "arT",
+        "latto",
+        "dumau",
+        "try",
+        "ksloks"
+      ],
+      "points": 1662,
+      "vrsRank": 9,
+      "vrsTeam": "Legacy",
+      "vrsRoster": [
+        "arT",
+        "dumau",
+        "latto",
+        "n1ssim",
+        "try"
+      ],
+      "coreOverlap": 4,
+      "region": "americas",
+      "depth": 1477.5,
+      "profile": {
+        "form": -0.05817820014,
+        "strong": 0.0,
+        "weak": -0.1516457309,
+        "round": -0.03699836315,
+        "n": 26,
+        "ns": 0,
+        "nw": 14,
+        "nRound": 21
+      }
+    },
+    "MOUZ": {
+      "roster": [
+        "xelex",
+        "PR",
+        "Spinx",
+        "torzsi",
+        "xertioN"
+      ],
+      "points": 1960,
+      "vrsRank": 1,
+      "vrsTeam": "MOUZ",
+      "vrsRoster": [
+        "PR",
+        "Spinx",
+        "torzsi",
+        "xelex",
+        "xertioN"
+      ],
+      "coreOverlap": 5,
+      "region": "europe",
+      "depth": 1742.5,
+      "profile": {
+        "form": 0.09339005007,
+        "strong": 0.0,
+        "weak": 0.01853597004,
+        "round": 0.06096367547,
+        "n": 26,
+        "ns": 0,
+        "nw": 8,
+        "nRound": 20
+      }
+    },
+    "Team Falcons": {
+      "roster": [
+        "NiKo",
+        "karrigan",
+        "m0NESY",
+        "TeSeS",
+        "kyousuke"
+      ],
+      "points": 1764,
+      "vrsRank": 7,
+      "vrsTeam": "Falcons",
+      "vrsRoster": [
+        "karrigan",
+        "kyousuke",
+        "m0NESY",
+        "NiKo",
+        "TeSeS"
+      ],
+      "coreOverlap": 5,
+      "region": "europe",
+      "depth": 1753.5,
+      "profile": {
+        "form": -0.00822288243,
+        "strong": 0.0,
+        "weak": 0.16930488738,
+        "round": 0.01061470359,
+        "n": 18,
+        "ns": 0,
+        "nw": 7,
+        "nRound": 16
+      }
+    },
+    "Team Spirit": {
+      "roster": [
+        "magixx",
+        "donk",
+        "zont1x",
+        "sh1ro",
+        "tN1R"
+      ],
+      "points": 1842,
+      "vrsRank": 5,
+      "vrsTeam": "Spirit",
+      "vrsRoster": [
+        "donk",
+        "magixx",
+        "sh1ro",
+        "tN1R",
+        "zont1x"
+      ],
+      "coreOverlap": 5,
+      "region": "europe",
+      "depth": 1742.5,
+      "profile": {
+        "form": -0.00434821128,
+        "strong": 0.0,
+        "weak": -0.06237579378,
+        "round": -0.03706561386,
+        "n": 25,
+        "ns": 0,
+        "nw": 15,
+        "nRound": 21
+      }
+    },
+    "Team Vitality": {
+      "roster": [
+        "apEX",
+        "ZywOo",
+        "flameZ",
+        "mezii",
+        "ropz"
+      ],
+      "points": 1922,
+      "vrsRank": 2,
+      "vrsTeam": "Vitality",
+      "vrsRoster": [
+        "flameZ",
+        "jL",
+        "mezii",
+        "ropz",
+        "ZywOo"
+      ],
+      "coreOverlap": 4,
+      "region": "europe",
+      "depth": 1742.5,
+      "profile": {
+        "form": 0.09536521575,
+        "strong": 0.0,
+        "weak": 0.04997090936,
+        "round": 0.05345103063,
+        "n": 29,
+        "ns": 0,
+        "nw": 13,
+        "nRound": 23
+      }
+    }
+  }
+}

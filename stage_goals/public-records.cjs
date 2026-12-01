@@ -84,6 +84,38 @@ function singaporeSecond(archive,resultFile) {
   return {edition:'singapore-2026',editionStart:entryFor(1).firstMatchScheduledUtc.slice(0,10),stage:2,
     stageStart:f.startsAt.slice(0,10),source:checked?.verified??null,cards};
 }
+const singaporeThirdFile='singapore-stage3-scenarios-2026-12-01.json';
+function singaporeThird(archive,qualificationFile,resultFile) {
+  const raw=fs.readFileSync(archive);
+  assert.equal(createHash('sha256').update(raw).digest('hex'),
+    '0632c5335064c8eaeefb6d3c3d603444b694bdcb79efc3036f3e1f0e8dc75ae4','Singapore Stage 3 archive checksum');
+  const data=JSON.parse(raw);
+  assert.equal(data.stage,3);
+  assert.equal(Date.parse(data.startsAt),Date.parse(entryFor(3).firstMatchScheduledUtc));
+  assert(Date.parse(data.sealedAt)<Date.parse(data.startsAt) && Date.parse(data.sealedAt)<=Date.now());
+  confirmSingaporeResult(qualificationFile,2);
+  const {scoreboard}=require('../singapore_stage3/stage2-score.cjs');
+  const scored=scoreboard(qualificationFile);
+  const branch=data.scenarios.find(s=>s.winner===scored.resolvedWinner);
+  assert(branch,'Missing forecast for the actual Stage 2 qualifier');
+  const names=branch.teams.map(t=>t.name);
+  assert.equal(new Set(names).size,16);
+  const card=ticket('recommended',archive,'forecasts/'+singaporeThirdFile,data.sealedAt,names,branch.card,null);
+  let source=null;
+  if(fs.existsSync(resultFile)) {
+    confirmSingaporeResult(resultFile,3);
+    const result=readResults(resultFile,'singapore-2026',3,data.startsAt,'all-bo3',names);
+    source=result.verified;
+    card.hits=CS.actualScore(branch.card,result.actual);
+    card.passed=card.hits>=5;
+    card.bucketHits=[0,1,2].map(k=>names.filter((_,i)=>branch.card[i]===k && result.actual[i]===k));
+    const ps=result.games.filter(g=>g.played).map(g=>branch.matrix.bo3[g.w][g.l]);
+    card.formats={bo3:{n:ps.length,brier:ps.length?ps.reduce((s,p)=>s+(1-p)**2,0)/ps.length:null,
+      logLoss:ps.length?ps.reduce((s,p)=>s-Math.log(p),0)/ps.length:null}};
+  }
+  return {edition:'singapore-2026',editionStart:entryFor(1).firstMatchScheduledUtc.slice(0,10),stage:3,
+    stageStart:data.startsAt.slice(0,10),qualifier:branch.winner,source,cards:[card]};
+}
 function publicRecords(edition,dir) {
   assert.match(edition,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
   const stages=[];
@@ -100,6 +132,16 @@ function publicRecords(edition,dir) {
       if(path.resolve(dir)===path.join(forecastDir,'prospective') || fs.existsSync(file)) {
         assert(!fs.existsSync(archive),'Duplicate Singapore Stage 2 pre-event archive');
         stages.push(singaporeSecond(file,results));
+        continue;
+      }
+    }
+    if(edition==='singapore-2026' && stage===3) {
+      const scenarios=path.resolve(dir,'..',singaporeThirdFile);
+      if(fs.existsSync(scenarios)) {
+        assert(!fs.existsSync(archive),'Duplicate Singapore Stage 3 forecast');
+        const qualification=path.join(dir,'results','singapore-2026-stage2.json');
+        if(fs.existsSync(qualification)) stages.push(singaporeThird(scenarios,qualification,results));
+        else assert(!fs.existsSync(results),'Stage 3 scoring requires confirmed Stage 2 results');
         continue;
       }
     }

@@ -306,5 +306,47 @@
     "sourcePage": "https://www.pglesports.com/cs2/pgl-major-singapore-2026/",
     "sourceImage": "https://www.pglesports.com/images/CS2_events/PglMajorSingapore/teams/the_mongolz.svg",
     "art": "PGL 新加坡赛事官网队标"
+  },
+  {
+    "team": "Aurora Gaming",
+    "path": "logos/aurora-gaming.png",
+    "sourcePage": "https://www.pglesports.com/cs2/pgl-major-singapore-2026/",
+    "sourceImage": "https://www.pglesports.com/images/CS2_events/PglMajorSingapore/teams/aurora_gaming.svg",
+    "art": "PGL 新加坡赛事官网队标"
+  },
+  {
+    "team": "FURIA",
+    "path": "logos/furia.png",
+    "sourcePage": "https://www.pglesports.com/cs2/pgl-major-singapore-2026/",
+    "sourceImage": "https://www.pglesports.com/images/CS2_events/PglMajorSingapore/teams/furia.webp",
+    "art": "PGL 新加坡赛事官网队标"
+  },
+  {
+    "team": "MOUZ",
+    "path": "logos/mouz.png",
+    "sourcePage": "https://www.pglesports.com/cs2/pgl-major-singapore-2026/",
+    "sourceImage": "https://www.pglesports.com/images/CS2_events/PglMajorSingapore/teams/mouz.svg",
+    "art": "PGL 新加坡赛事官网队标"
+  },
+  {
+    "team": "Team Falcons",
+    "path": "logos/falcons.png",
+    "sourcePage": "https://www.pglesports.com/cs2/pgl-major-singapore-2026/",
+    "sourceImage": "https://www.pglesports.com/images/CS2_events/PglMajorSingapore/teams/falcons.svg",
+    "art": "PGL 新加坡赛事官网队标"
+  },
+  {
+    "team": "Team Spirit",
+    "path": "logos/spirit.png",
+    "sourcePage": "https://www.pglesports.com/cs2/pgl-major-singapore-2026/",
+    "sourceImage": "https://www.pglesports.com/images/CS2_events/PglMajorSingapore/teams/spirit.svg",
+    "art": "PGL 新加坡赛事官网队标"
+  },
+  {
+    "team": "Team Vitality",
+    "path": "logos/vitality.png",
+    "sourcePage": "https://www.pglesports.com/cs2/pgl-major-singapore-2026/",
+    "sourceImage": "https://www.pglesports.com/images/CS2_events/PglMajorSingapore/teams/vitality.svg",
+    "art": "PGL 新加坡赛事官网队标"
   }
 ]

@@ -59,7 +59,7 @@
   const singapore = api.events.find(e=>e.id==='singapore' && e.teams?.length===16);
   if (!singapore) {fail('缺少新加坡 Stage 1 的完整参赛数据。');return;}
   const live=globalThis.CurrentMajor;
-  if(live?.urlStage()===2){live.mountStage2();return;}
+  if(live && live.urlStage()>1){live.mountLaterStage(live.urlStage());return;}
   if(live?.data.stage1.officialWindows)singapore.officialWindows=live.data.stage1.officialWindows;
   if(live?.data.stage1.prospectiveStages)singapore.prospectiveStages=live.data.stage1.prospectiveStages;
   const stages=new Map([[1,singapore]]);
@@ -836,7 +836,7 @@
       return '<details><summary>Stage '+s.stage+' 已公布的 '+teams.length+' 队首发</summary>'+auditTable(['直邀队','PGL 公布的五人'],teams)+'</details>';
     }).join('');
     return pickDisclosure('singapore-schedule','新加坡三个阶段的赛程与交卡时间',
-      (live?'<p>Stage 1 已完赛，Stage 2 的 16 队名单和赛前预测已确定。<a href="?stage=2#picks">查看 Stage 2 预测</a>。下表为北京时间，锁盘以游戏内倒计时为准。</p>':
+      (live?'<p><a href="?stage=2#picks">查看 Stage 2 封存预测</a> · <a href="?stage=3#picks">查看 Stage 3 预测</a>。下表为北京时间，锁盘以游戏内倒计时为准。</p>':
         '<p>截至 '+escape(schedule.asOfDate)+'，Valve 已开放 Stage 1 竞猜。下表均为北京时间。提交时请查看游戏内该阶段倒计时。</p>')+
       auditTable(['阶段','PGL 首场排期','已核实锁盘时间'],rows)+invites+
       '<p><a href="'+escape(schedule.sources.hub.url)+'" target="_blank" rel="noopener noreferrer">Valve 竞猜公告 ↗</a> · '+

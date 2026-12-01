@@ -1,10 +1,26 @@
 # CS2 新加坡 Major 2026 预测 · Singapore Major Pick’Em
 
+## Stage 3 预测
+
+北京时间 **12 月 1 日 21:55** 封存。NAVI 和 The MongolZ 争夺最后一个晋级名额时，模型用已经结束的 Stage 1 全部 33 场和 Stage 2 前 32 场分别算出两套十格。胜队会改变第三阶段的第 16 号种子，并改变 NiP 与 The One 的首轮对手。Stage 3 从 12 月 2 日 12:00 开打，全程 BO3。[打开第三阶段预测](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=3#picks) · [下载两种情景原件](dist/forecasts/singapore-stage3-scenarios-2026-12-01.json)
+
+![NAVI 晋级时的第三阶段预测](docs/images/singapore-stage3.png)
+
+**NAVI 晋级**　3–0 填 **Aurora、FUT**；普通晋级填 **MOUZ、Vitality、FURIA、Spirit、BetBoom、Falcons**；0–3 填 **NiP、Astralis**。
+
+![The MongolZ 晋级时的第三阶段预测](docs/images/singapore-stage3-mongolz.png)
+
+**The MongolZ 晋级**　前八个位置相同。0–3 填 **NiP、The MongolZ**。两套正式分支在主种子的独立模拟中，整卡至少命中五格的概率分别为 **13.44%** 和 **15.41%**。
+
+**前两阶段的比赛起了什么作用？** FUT 在第二阶段三战全胜，面对这三个对手原先预计拿 1.87 胜，因此模型调高了它的单场胜率。对每个分支固定参赛队和种子，加入前两阶段表现后，部分队伍的胜率改变，最终十格与不加状态修正的对照相同。网页沿用先前选定的 Stage 3 填法，将直邀队和晋级队分开，参考往届同组相近实力队伍的成绩。NiP 虽然前两个阶段打出 3–0、3–1，仍被该填法分进全败位；NAVI 晋级的分支里，其模拟全败概率只有 **12.5%**。[方法与逐队依据](singapore_stage3/README.md)
+
+**前两阶段计分。** Stage 1 的 A 为 **5/10**，B 为 **3/10**。Stage 2 的 A、B 都已命中 FUT 的 3–0，The One、Astralis、NiP 的普通晋级，以及 Lynn Vision 的 0–3。NAVI 晋级时两张都是 6/10，The MongolZ 晋级时两张都是 5/10。[Stage 1 逐格成绩](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=1#picks) · [Stage 2 逐格成绩](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=2#picks) · [PGL 第二阶段赛果](https://news.pglesports.com/api/groupStageEndpoint?stage=2)
+
 ## 新加坡 Stage 2 赛前预测
 
 ![新加坡 Stage 2 预测，FUT 和 Nemiga 全胜，Lynn Vision 和 100 Thieves 全败](docs/images/singapore-stage2.png)
 
-**11 月 27 日 23:07（北京时间）封存。** 首轮于 11 月 28 日 12:00 开打。网页打开即显示第二阶段的十格选择和全部 16 队的战绩概率。[打开 Stage 2](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=2#picks) · [下载赛前预测](dist/forecasts/singapore-stage2-2026-11-27.json)
+**11 月 27 日 23:07（北京时间）封存。** 首轮于 11 月 28 日 12:00 开打。网页保留第二阶段的十格选择、逐格成绩和全部 16 队的赛前战绩概率。[打开 Stage 2](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=2#picks) · [下载赛前预测](dist/forecasts/singapore-stage2-2026-11-27.json)
 
 | 3–0 全胜 | 3–1 或 3–2 普通晋级 | 0–3 全败 |
 | --- | --- | --- |

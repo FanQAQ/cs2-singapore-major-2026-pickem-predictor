@@ -914,6 +914,18 @@ button:focus-visible, summary:focus-visible, a:focus-visible { outline-offset: -
 .strategy-board.major-stage-two>#workspace{grid-row:1}
 .strategy-board.major-stage-two>.history-sidebar{grid-row:1;align-self:start}
 .strategy-board.major-stage-two>#workspace:not([data-view=picks]){grid-row:1;grid-column:1/-1}
+.major-branch-panel{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:15px 18px;margin:0 0 12px}
+.major-branch-panel h2{font-size:1rem;line-height:1.3;margin:0 0 5px}
+.major-branch-panel p{margin:0;font-size:.85rem;color:#41596b}
+.major-branches{display:flex;flex-wrap:wrap;gap:6px}
+.major-branches button{cursor:pointer;display:grid;gap:2px;text-align:left;line-height:1.25;font-family:inherit;color:#2c475c;background:#f5f8fa;border:1px solid #b4c7d2;border-radius:6px;padding:8px 13px}
+.major-branches button[aria-pressed=true]{color:white;background:#20485f;border-color:#20485f}
+.major-branches small{font-size:.72rem}
+.major-branches button[aria-pressed=true] small{color:#e1edf3}
+.major-history-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px}
+.major-allocation{border-top:1px solid #d7e0e6;margin-top:12px;padding-top:10px}
+.major-allocation summary{cursor:pointer;font-weight:600}
+.pick-outcome.pending{color:#825300}
 .verify-overview{max-width:1080px;margin-inline:auto}
 .verify-overview .verify-download{margin-bottom:12px}
 .prob-panel .prob-table tbody tr:nth-child(even){background:rgba(48,91,119,.035)}

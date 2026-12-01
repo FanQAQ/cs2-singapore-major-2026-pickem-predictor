@@ -1,0 +1,17 @@
+{
+  "stagePlayed": 2,
+  "checkedAt": "2026-12-01T13:58:00Z",
+  "scope": "One completed Stage 2 scoreboard per potential Stage 3 qualifier. Each listed five was compared with the Stage 2 frozen roster. Direct Stage 3 invitees use the organizer's announced lineup.",
+  "aliases": {"dev1ce": "device"},
+  "teams": [
+    {"team":"FUT ESPORTS","players":["dem0n","SunPayus","Krabeni","dziugss","xfl0ud"],"url":"https://bo3.gg/matches/fut-cs2-vs-astralis-29-11-2026"},
+    {"team":"G2 Esports","players":["HeavyGod","r1nkle","Nertz","huNter-","MATYS"],"url":"https://bo3.gg/matches/g2-vs-nip-28-11-2026"},
+    {"team":"The One","players":["fame","nafany","BELCHONOKK","Artfr0st","Ax1Le"],"url":"https://bo3.gg/matches/1win-vs-nemiga-30-11-2026"},
+    {"team":"Ninjas in Pyjamas","players":["stavn","adamb","sjuush","xKacpersky","Krimbo"],"url":"https://bo3.gg/matches/nip-vs-natus-vincere-30-11-2026"},
+    {"team":"Astralis","players":["ryu","phzy","Anlelele","Staehr","siuhy"],"url":"https://bo3.gg/matches/astralis-vs-the-mongolz-30-11-2026"},
+    {"team":"Nemiga Gaming","players":["khaN","Xant3r","robo","KaiR0N-","SYPH0"],"url":"https://bo3.gg/matches/1win-vs-nemiga-30-11-2026"},
+    {"team":"100 Thieves","players":["poiii","dev1ce","sirah","rain","Gizmy"],"url":"https://bo3.gg/matches/100-thieves-vs-parivision-30-11-2026"},
+    {"team":"Natus Vincere","players":["makazze","w0nderful","iM","b1t","Aleksib"],"url":"https://bo3.gg/matches/nip-vs-natus-vincere-30-11-2026"},
+    {"team":"The MongolZ","players":["Techno4K","cobrazera","bLitz","910","nin9"],"url":"https://bo3.gg/matches/astralis-vs-the-mongolz-30-11-2026"}
+  ]
+}

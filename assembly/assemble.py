@@ -109,7 +109,7 @@ def write_project_zip(archive):
         for folder in (*folders, "world_rank", "holdout_copenhagen", "holdout_shanghai", "external_forecasts",
                        "residual_rating", "style_scout", "style_stats", "stage_context", "personnel_study",
                        "favorite_risk", "coach_change", "multi_stage", "multi_stage_train",
-                       "final_card", "final_ratings", "external_stage", "stage_goals", "epl_transfer", "stage_transfer", "singapore_stage2",
+                       "final_card", "final_ratings", "external_stage", "stage_goals", "epl_transfer", "stage_transfer", "singapore_stage2", "singapore_stage3",
                        "f1bre_card", "f1bre_data", "f1bre_models", "ml_allocation", "latent_form", "veto_ml", "bo5_history", "elite_opponents", "lineup_pairs", "stage1_holdout", "stage3_maps", "cologne_veto", "round_form", "tail_calibration", "pressure"):
             for path in sorted((ROOT / folder).rglob("*")):
                 rel = path.relative_to(ROOT)
@@ -428,7 +428,9 @@ def build():
         shutil.copyfile(ROOT / source, OUT / target)
     subprocess.run(["node", str(ROOT / "f1bre_models/build-browser.cjs")], check=True)
     subprocess.run(["node", str(ROOT / "assembly/build-singapore-live.cjs")], check=True)
+    subprocess.run(["node", str(ROOT / "assembly/build-singapore-stage3.cjs")], check=True)
     logo_paths = {asset for e in events for asset in e["logos"].values()}
+    logo_paths.update(row["path"] for row in read("logos/credits.json"))
     for name in logo_paths:
         path = Path(name)
         if path.is_absolute() or ".." in path.parts or path.parts[0] != "logos":
