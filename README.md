@@ -12,6 +12,8 @@
 
 **The MongolZ 晋级**　前八个位置相同。0–3 填 **NiP、The MongolZ**。两套正式分支在主种子的独立模拟中，整卡至少命中五格的概率分别为 **13.44%** 和 **15.41%**。
 
+**如果把 Vitality、MOUZ 填到 3–0 呢？** 网页可以一键把这两队与 Aurora、FUT 对调。八个晋级候选与两个全败位相同，每个分支另用三组共 36,000 条模拟路径检验。按同一批路径比较，NAVI 晋级时过关率由 **13.38% 升至 15.19%**，蒙古队晋级时由 **14.88% 升至 16.33%**。在三届旧 Major 按各届模拟全胜概率取前二，实际过关从 2/3 届变为 1/3 届，原封存仍作为正式计分依据。[查看热门队换位](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=3&allocation=sweep#picks) · [逐种子和逐届核验](singapore_stage3/sweep-slots.json)
+
 **前两阶段的比赛起了什么作用？** FUT 在第二阶段三战全胜，面对这三个对手原先预计拿 1.87 胜，因此模型调高了它的单场胜率。对每个分支固定参赛队和种子，加入前两阶段表现后，部分队伍的胜率改变，最终十格与不加状态修正的对照相同。网页沿用先前选定的 Stage 3 填法，将直邀队和晋级队分开，参考往届同组相近实力队伍的成绩。NiP 虽然前两个阶段打出 3–0、3–1，仍被该填法分进全败位；NAVI 晋级的分支里，其模拟全败概率只有 **12.5%**。[方法与逐队依据](singapore_stage3/README.md)
 
 **前两阶段计分。** Stage 1 的 A 为 **5/10**，B 为 **3/10**。Stage 2 的 A、B 都已命中 FUT 的 3–0，The One、Astralis、NiP 的普通晋级，以及 Lynn Vision 的 0–3。NAVI 晋级时两张都是 6/10，The MongolZ 晋级时两张都是 5/10。[Stage 1 逐格成绩](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=1#picks) · [Stage 2 逐格成绩](https://cs2-pickem-matchlab.dustydell9.chatgpt.site/?stage=2#picks) · [PGL 第二阶段赛果](https://news.pglesports.com/api/groupStageEndpoint?stage=2)

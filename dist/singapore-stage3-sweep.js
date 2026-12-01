@@ -1,0 +1,1 @@
+globalThis.SingaporeSweep={"branches":[{"winner":"Natus Vincere","card":[0,0,1,1,1,1,1,3,1,3,2,3,2,3,3,3],"pass":0.15194444444444444,"officialPass":0.13375},{"winner":"The MongolZ","card":[0,0,1,1,1,1,1,3,1,3,3,2,3,3,3,2],"pass":0.16333333333333333,"officialPass":0.14883333333333335}]};

@@ -14,7 +14,10 @@
   function stageURL(stage, view='picks') {
     const url=new URL(location.href);
     url.searchParams.set('stage',String(stage));
-    if(stage!==3)url.searchParams.delete('winner');
+    if(stage!==3){
+      url.searchParams.delete('winner');
+      url.searchParams.delete('allocation');
+    }
     url.hash=view;
     return url.href;
   }
@@ -72,6 +75,12 @@
     const preferred=new URL(location.href).searchParams.get('winner');
     const branch=alternatives.find(b=>b.winner===preferred)||alternatives.find(b=>b.winner===results?.resolvedWinner)||alternatives[0];
     const f=third?branch:data.stage2, teams=f.teams.map(t=>t.name);
+    const sweeps=third?globalThis.SingaporeSweep?.branches:null;
+    const sweep=sweeps?.find(row=>row.winner===f.winner);
+    const useSweep=Boolean(sweep && new URL(location.href).searchParams.get('allocation')==='sweep');
+    function baseSlots(b){
+      return useSweep?(sweeps.find(row=>row.winner===b.winner)?.card||b.card):b.card;
+    }
     const download=third?thirdDownload:secondDownload;
     const startingTime=third?research.startsAt:f.startsAt;
     const title='Stage '+stage;
@@ -90,7 +99,7 @@
     const summary=esc(third?research.methodSummary:f.methodSummary);
     let locks=[],left=0,right=8,manual=null,scenarioResult=null;
     let secondView='A';
-    const slots=()=>manual||scenarioResult?.card||f.card;
+    const slots=()=>manual||scenarioResult?.card||baseSlots(f);
     const probabilities=()=>scenarioResult?.probs||f.probabilities;
     const view=()=>['bracket','duel','verify'].includes(location.hash.slice(1))?location.hash.slice(1):'picks';
     function options(exclude){return teams.map((t,i)=>i===exclude?'':'<option value="'+i+'">'+esc(t)+'</option>').join('');}
@@ -148,10 +157,16 @@
     function picks(){
       if(!third && results && !scenarioResult && !manual)return '<div class="picks-home">'+scoreSecond()+probabilityTable()+'</div>';
       const html=columns(slots(),i=>'<button type="button" data-major-swap="'+i+'" class="ticket-team">'+team(i)+'</button>');
-      const note=manual?'手动换位':scenarioResult?'按已指定赛果重新模拟':'赛前推荐';
-      const simulated=manual?'':pct(scenarioResult?scenarioResult.pass:f.passProbability);
-      return '<div class="picks-home"><section class="panel ticket"><div class="ticket-head"><div><h2>'+title+' 预测'+(third?' · '+esc(opponent(f.winner))+' 晋级':'')+'</h2><p>'+note+(third?' · 全 BO3':'')+' · 10 格中命中 5 格即可过关'+(simulated?' · 模拟过关率 '+simulated:'')+'</p></div></div>'+html+'<div class="ticket-foot"><span>点队名换队</span>'+
-        ((manual||scenarioResult)?'<button type="button" class="text-button" data-major-reset>恢复赛前预测</button>':'<a href="'+download+'" download>下载赛前预测</a>')+'</div></section>'+probabilityTable()+'</div>';
+      const note=manual?'手动换位':scenarioResult?'按已指定赛果重新模拟':useSweep?'赛前换位对照':'赛前推荐';
+      const simulated=manual?'':pct(scenarioResult?scenarioResult.pass:useSweep?sweep.pass:f.passProbability);
+      const rateLabel=third&&sweep&&!scenarioResult?(useSweep?'三组模拟平均过关率':'封存时模拟过关率'):'模拟过关率';
+      const tabs=sweep&&!manual&&!scenarioResult?'<div class="major-score-tabs" role="group" aria-label="选择 3–0 填法">'+
+        '<button type="button" data-major-allocation="group" aria-pressed="'+(!useSweep)+'">分组填法 · 正式封存</button>'+
+        '<button type="button" data-major-allocation="sweep" aria-pressed="'+useSweep+'">按本届 3–0 概率换位</button></div>':'';
+      const footer=manual||scenarioResult?'<button type="button" class="text-button" data-major-reset>恢复'+(useSweep?'赛前换位对照':'赛前预测')+'</button>':
+        '<a href="'+(useSweep?'forecasts/singapore-stage3-sweep-2026-12-01.json':download)+'" download>'+(useSweep?'下载换位对照':'下载赛前预测')+'</a>';
+      return '<div class="picks-home"><section class="panel ticket"><div class="ticket-head"><div><h2>'+title+' 预测'+(third?' · '+esc(opponent(f.winner))+' 晋级':'')+'</h2><p>'+note+(third?' · 全 BO3':'')+' · 10 格中命中 5 格即可过关'+(simulated?' · '+rateLabel+' '+simulated:'')+'</p></div></div>'+tabs+html+'<div class="ticket-foot"><span>点队名换队</span>'+
+        footer+'</div></section>'+probabilityTable()+'</div>';
     }
     function sources(){
       return ((third?research.sources:f.sources)||[]).map(src=>{const url=typeof src==='string'?src:src.url;
@@ -165,7 +180,7 @@
       const aside=document.querySelector('.history-sidebar');
       if(third){
         const other=alternatives.find(b=>b.winner!==f.winner);
-        const selected=(b,k)=>b.teams.filter((_,i)=>b.card[i]===k).map(t=>t.name);
+        const selected=(b,k)=>b.teams.filter((_,i)=>baseSlots(b)[i]===k).map(t=>t.name);
         const changed=labels.map((label,k)=>{
           const previous=selected(other,k),now=selected(f,k);
           const added=now.filter(t=>!previous.includes(t)),removed=previous.filter(t=>!now.includes(t));
@@ -175,9 +190,13 @@
         const priorDiff=f.teams.map((t,i)=>({name:t.name,delta:f.probabilities[i][0]+f.probabilities[i][1]-f.baseProbabilities[i][0]-f.baseProbabilities[i][1]}))
           .sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta))[0];
         const fixed=f.audit.pairedSeeds[0].frozenCardsOnAdjusted;
+        const comparison=sweep?'<h3>3–0 位置怎么填？</h3><p>在预测晋级的八队中，'+
+          sweep.card.flatMap((slot,i)=>slot===0?[esc(teams[i])+'（'+pct(f.probabilities[i][0])+'）']:[]).join('、')+
+          '的 3–0 概率最高。三组独立模拟让两套填法走相同的瑞士轮路径，封存分组填法的平均过关率为 '+pct(sweep.officialPass)+'，把这两队换入全胜位后为 '+pct(sweep.pass)+'。</p>':'';
         aside.innerHTML='<div class="history-heading"><h2 id="history-title">这份预测怎么选</h2></div><div class="panel-body"><p>'+summary+'</p>'+
+          comparison+
           '<h3>与 '+esc(opponent(other.winner))+' 晋级相比</h3>'+(changed?'<ul class="major-changes">'+changed+'</ul>':'<p>两种情景的十格相同。</p>')+
-          '<h3>前两阶段的影响</h3><p>固定本分支名单和种子，加入本届表现后，'+(changes?'有 '+changes+' 支队伍的位置变化。':'十格选择相同。')+esc(priorDiff.name)+' 的模拟晋级概率'+(priorDiff.delta>=0?'上调':'下调')+' '+(100*Math.abs(priorDiff.delta)).toFixed(1)+' 个百分点。</p>'+
+          '<h3>前两阶段的影响</h3><p>固定本分支名单和种子，加入本届表现后，封存分组填法'+(changes?'有 '+changes+' 支队伍的位置变化。':'的十格选择相同。')+esc(priorDiff.name)+' 的模拟晋级概率'+(priorDiff.delta>=0?'上调':'下调')+' '+(100*Math.abs(priorDiff.delta)).toFixed(1)+' 个百分点。</p>'+
           '<details class="major-allocation"><summary>同一套胜率，换填法会怎样？</summary><p>主种子独立验证中，分组填法的模拟过关率为 '+pct(fixed.withStages.pass)+'，旧版普通填法为 '+pct(fixed.standardAllocation.pass)+'。两份结果使用相同的对局胜率和模拟路径。</p></details>'+
           '<div class="major-history-links"><a href="'+stageURL(1)+'">Stage 1 实际命中</a><a href="'+stageURL(2)+'">Stage 2 封存成绩</a></div></div>';
         return;
@@ -229,7 +248,15 @@
     };
     workspace.onclick=e=>{
       const b=e.target.closest('button');if(!b)return;
-      if(b.hasAttribute('data-major-winner')){
+      if(b.hasAttribute('data-major-allocation')){
+        const next=b.dataset.majorAllocation==='sweep';
+        if(sweep && useSweep!==next){
+          const url=new URL(stageURL(3,view()));
+          if(next)url.searchParams.set('allocation','sweep');
+          else url.searchParams.delete('allocation');
+          location.assign(url.href);
+        }
+      }else if(b.hasAttribute('data-major-winner')){
         if(b.dataset.majorWinner!==f.winner){
           const url=new URL(stageURL(3,view()));url.searchParams.set('winner',b.dataset.majorWinner);location.assign(url.href);
         }

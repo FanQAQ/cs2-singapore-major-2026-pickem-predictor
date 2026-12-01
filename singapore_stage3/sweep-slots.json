@@ -1,0 +1,1850 @@
+{
+  "sealedForecastSha256": "0632c5335064c8eaeefb6d3c3d603444b694bdcb79efc3036f3e1f0e8dc75ae4",
+  "training": {
+    "seed": 73523,
+    "paths": 24000
+  },
+  "evaluation": {
+    "seeds": [
+      49619,
+      58403,
+      66943
+    ],
+    "pathsPerSeed": 12000
+  },
+  "scenarios": [
+    {
+      "winner": "Natus Vincere",
+      "teams": [
+        "MOUZ",
+        "Team Vitality",
+        "FURIA",
+        "Aurora Gaming",
+        "Team Spirit",
+        "BB TEAM",
+        "Team Falcons",
+        "Legacy",
+        "FUT ESPORTS",
+        "G2 Esports",
+        "Ninjas in Pyjamas",
+        "The One",
+        "Astralis",
+        "Nemiga Gaming",
+        "100 Thieves",
+        "Natus Vincere"
+      ],
+      "policies": {
+        "original": {
+          "card": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            3,
+            0,
+            3,
+            2,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "threeZero": [
+            "Aurora Gaming",
+            "FUT ESPORTS"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.13375,
+            "expectedHits": 3.0818333333333334,
+            "deltaPP": 0,
+            "gained": 0,
+            "lost": 0,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 36884,
+                "passes": 1608,
+                "gained": 0,
+                "lost": 0,
+                "deltaPP": 0
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 37021,
+                "passes": 1613,
+                "gained": 0,
+                "lost": 0,
+                "deltaPP": 0
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 37041,
+                "passes": 1594,
+                "gained": 0,
+                "lost": 0,
+                "deltaPP": 0
+              }
+            ]
+          }
+        },
+        "topSeed": {
+          "card": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            3,
+            2,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "threeZero": [
+            "MOUZ",
+            "Team Vitality"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.15194444444444444,
+            "expectedHits": 3.1538333333333335,
+            "deltaPP": 1.8194444444444444,
+            "gained": 4140,
+            "lost": 3485,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 37731,
+                "passes": 1790,
+                "gained": 1343,
+                "lost": 1161,
+                "deltaPP": 1.5166666666666666
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 37823,
+                "passes": 1834,
+                "gained": 1392,
+                "lost": 1171,
+                "deltaPP": 1.8416666666666666
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 37984,
+                "passes": 1846,
+                "gained": 1405,
+                "lost": 1153,
+                "deltaPP": 2.1
+              }
+            ]
+          }
+        },
+        "marginal": {
+          "card": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            3,
+            2,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "threeZero": [
+            "MOUZ",
+            "Team Vitality"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.15194444444444444,
+            "expectedHits": 3.1538333333333335,
+            "deltaPP": 1.8194444444444444,
+            "gained": 4140,
+            "lost": 3485,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 37731,
+                "passes": 1790,
+                "gained": 1343,
+                "lost": 1161,
+                "deltaPP": 1.5166666666666666
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 37823,
+                "passes": 1834,
+                "gained": 1392,
+                "lost": 1171,
+                "deltaPP": 1.8416666666666666
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 37984,
+                "passes": 1846,
+                "gained": 1405,
+                "lost": 1153,
+                "deltaPP": 2.1
+              }
+            ]
+          }
+        },
+        "conditional": {
+          "card": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            3,
+            2,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "threeZero": [
+            "MOUZ",
+            "Team Vitality"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.15194444444444444,
+            "expectedHits": 3.1538333333333335,
+            "deltaPP": 1.8194444444444444,
+            "gained": 4140,
+            "lost": 3485,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 37731,
+                "passes": 1790,
+                "gained": 1343,
+                "lost": 1161,
+                "deltaPP": 1.5166666666666666
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 37823,
+                "passes": 1834,
+                "gained": 1392,
+                "lost": 1171,
+                "deltaPP": 1.8416666666666666
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 37984,
+                "passes": 1846,
+                "gained": 1405,
+                "lost": 1153,
+                "deltaPP": 2.1
+              }
+            ]
+          }
+        },
+        "threshold": {
+          "card": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            3,
+            1,
+            3,
+            2,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "threeZero": [
+            "Team Vitality",
+            "Team Falcons"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.15358333333333332,
+            "expectedHits": 3.181888888888889,
+            "deltaPP": 1.9833333333333334,
+            "gained": 4136,
+            "lost": 3422,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 38109,
+                "passes": 1813,
+                "gained": 1369,
+                "lost": 1164,
+                "deltaPP": 1.7083333333333333
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 38120,
+                "passes": 1843,
+                "gained": 1388,
+                "lost": 1158,
+                "deltaPP": 1.9166666666666667
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 38319,
+                "passes": 1873,
+                "gained": 1379,
+                "lost": 1100,
+                "deltaPP": 2.325
+              }
+            ]
+          }
+        }
+      },
+      "originalEight": [
+        {
+          "name": "MOUZ",
+          "seed": 1,
+          "firstOpponent": "FUT ESPORTS",
+          "openingWin": 0.542660756586529,
+          "p30": 0.21654166666666666,
+          "pOrdinary": 0.47783333333333333,
+          "pAdvance": 0.694375
+        },
+        {
+          "name": "Team Vitality",
+          "seed": 2,
+          "firstOpponent": "G2 Esports",
+          "openingWin": 0.6183607974895452,
+          "p30": 0.225375,
+          "pOrdinary": 0.462625,
+          "pAdvance": 0.688
+        },
+        {
+          "name": "FURIA",
+          "seed": 3,
+          "firstOpponent": "Ninjas in Pyjamas",
+          "openingWin": 0.523472177397298,
+          "p30": 0.146875,
+          "pOrdinary": 0.4134583333333333,
+          "pAdvance": 0.5603333333333333
+        },
+        {
+          "name": "Aurora Gaming",
+          "seed": 4,
+          "firstOpponent": "The One",
+          "openingWin": 0.5245181863035422,
+          "p30": 0.15079166666666666,
+          "pOrdinary": 0.43104166666666666,
+          "pAdvance": 0.5818333333333333
+        },
+        {
+          "name": "Team Spirit",
+          "seed": 5,
+          "firstOpponent": "Astralis",
+          "openingWin": 0.5445145758395411,
+          "p30": 0.13158333333333333,
+          "pOrdinary": 0.39625,
+          "pAdvance": 0.5278333333333334
+        },
+        {
+          "name": "BB TEAM",
+          "seed": 6,
+          "firstOpponent": "Nemiga Gaming",
+          "openingWin": 0.49410036883802855,
+          "p30": 0.12745833333333334,
+          "pOrdinary": 0.40275,
+          "pAdvance": 0.5302083333333334
+        },
+        {
+          "name": "Team Falcons",
+          "seed": 7,
+          "firstOpponent": "100 Thieves",
+          "openingWin": 0.5463523331718774,
+          "p30": 0.11345833333333333,
+          "pOrdinary": 0.3474583333333333,
+          "pAdvance": 0.46091666666666664
+        },
+        {
+          "name": "FUT ESPORTS",
+          "seed": 9,
+          "firstOpponent": "MOUZ",
+          "openingWin": 0.45733924341347104,
+          "p30": 0.15320833333333334,
+          "pOrdinary": 0.446875,
+          "pAdvance": 0.6000833333333333
+        }
+      ]
+    },
+    {
+      "winner": "The MongolZ",
+      "teams": [
+        "MOUZ",
+        "Team Vitality",
+        "FURIA",
+        "Aurora Gaming",
+        "Team Spirit",
+        "BB TEAM",
+        "Team Falcons",
+        "Legacy",
+        "FUT ESPORTS",
+        "G2 Esports",
+        "The One",
+        "Ninjas in Pyjamas",
+        "Astralis",
+        "Nemiga Gaming",
+        "100 Thieves",
+        "The MongolZ"
+      ],
+      "policies": {
+        "original": {
+          "card": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            3,
+            0,
+            3,
+            3,
+            2,
+            3,
+            3,
+            3,
+            2
+          ],
+          "threeZero": [
+            "Aurora Gaming",
+            "FUT ESPORTS"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.14883333333333335,
+            "expectedHits": 3.149722222222222,
+            "deltaPP": 0,
+            "gained": 0,
+            "lost": 0,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 37636,
+                "passes": 1774,
+                "gained": 0,
+                "lost": 0,
+                "deltaPP": 0
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 37782,
+                "passes": 1799,
+                "gained": 0,
+                "lost": 0,
+                "deltaPP": 0
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 37972,
+                "passes": 1785,
+                "gained": 0,
+                "lost": 0,
+                "deltaPP": 0
+              }
+            ]
+          }
+        },
+        "topSeed": {
+          "card": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            3,
+            3,
+            2,
+            3,
+            3,
+            3,
+            2
+          ],
+          "threeZero": [
+            "MOUZ",
+            "Team Vitality"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.16333333333333333,
+            "expectedHits": 3.225,
+            "deltaPP": 1.45,
+            "gained": 4464,
+            "lost": 3942,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 38553,
+                "passes": 1944,
+                "gained": 1486,
+                "lost": 1316,
+                "deltaPP": 1.4166666666666667
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 38646,
+                "passes": 1987,
+                "gained": 1501,
+                "lost": 1313,
+                "deltaPP": 1.5666666666666667
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 38901,
+                "passes": 1949,
+                "gained": 1477,
+                "lost": 1313,
+                "deltaPP": 1.3666666666666667
+              }
+            ]
+          }
+        },
+        "marginal": {
+          "card": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            3,
+            3,
+            2,
+            3,
+            3,
+            3,
+            2
+          ],
+          "threeZero": [
+            "MOUZ",
+            "Team Vitality"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.16333333333333333,
+            "expectedHits": 3.225,
+            "deltaPP": 1.45,
+            "gained": 4464,
+            "lost": 3942,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 38553,
+                "passes": 1944,
+                "gained": 1486,
+                "lost": 1316,
+                "deltaPP": 1.4166666666666667
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 38646,
+                "passes": 1987,
+                "gained": 1501,
+                "lost": 1313,
+                "deltaPP": 1.5666666666666667
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 38901,
+                "passes": 1949,
+                "gained": 1477,
+                "lost": 1313,
+                "deltaPP": 1.3666666666666667
+              }
+            ]
+          }
+        },
+        "conditional": {
+          "card": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            3,
+            3,
+            2,
+            3,
+            3,
+            3,
+            2
+          ],
+          "threeZero": [
+            "MOUZ",
+            "Team Vitality"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.16333333333333333,
+            "expectedHits": 3.225,
+            "deltaPP": 1.45,
+            "gained": 4464,
+            "lost": 3942,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 38553,
+                "passes": 1944,
+                "gained": 1486,
+                "lost": 1316,
+                "deltaPP": 1.4166666666666667
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 38646,
+                "passes": 1987,
+                "gained": 1501,
+                "lost": 1313,
+                "deltaPP": 1.5666666666666667
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 38901,
+                "passes": 1949,
+                "gained": 1477,
+                "lost": 1313,
+                "deltaPP": 1.3666666666666667
+              }
+            ]
+          }
+        },
+        "threshold": {
+          "card": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            3,
+            1,
+            3,
+            3,
+            2,
+            3,
+            3,
+            3,
+            2
+          ],
+          "threeZero": [
+            "Team Vitality",
+            "Team Falcons"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.16619444444444445,
+            "expectedHits": 3.2478611111111113,
+            "deltaPP": 1.7361111111111112,
+            "gained": 4377,
+            "lost": 3752,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 38857,
+                "passes": 1993,
+                "gained": 1456,
+                "lost": 1237,
+                "deltaPP": 1.825
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 38939,
+                "passes": 1978,
+                "gained": 1435,
+                "lost": 1256,
+                "deltaPP": 1.4916666666666667
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 39127,
+                "passes": 2012,
+                "gained": 1486,
+                "lost": 1259,
+                "deltaPP": 1.8916666666666666
+              }
+            ]
+          }
+        }
+      },
+      "originalEight": [
+        {
+          "name": "MOUZ",
+          "seed": 1,
+          "firstOpponent": "FUT ESPORTS",
+          "openingWin": 0.542660756586529,
+          "p30": 0.22229166666666667,
+          "pOrdinary": 0.482875,
+          "pAdvance": 0.7051666666666667
+        },
+        {
+          "name": "Team Vitality",
+          "seed": 2,
+          "firstOpponent": "G2 Esports",
+          "openingWin": 0.6183607974895452,
+          "p30": 0.228625,
+          "pOrdinary": 0.464625,
+          "pAdvance": 0.69325
+        },
+        {
+          "name": "FURIA",
+          "seed": 3,
+          "firstOpponent": "The One",
+          "openingWin": 0.5086168616479887,
+          "p30": 0.14379166666666668,
+          "pOrdinary": 0.41975,
+          "pAdvance": 0.5635416666666667
+        },
+        {
+          "name": "Aurora Gaming",
+          "seed": 4,
+          "firstOpponent": "Ninjas in Pyjamas",
+          "openingWin": 0.5382655657219501,
+          "p30": 0.15570833333333334,
+          "pOrdinary": 0.431125,
+          "pAdvance": 0.5868333333333333
+        },
+        {
+          "name": "Team Spirit",
+          "seed": 5,
+          "firstOpponent": "Astralis",
+          "openingWin": 0.5445145758395411,
+          "p30": 0.13375,
+          "pOrdinary": 0.39708333333333334,
+          "pAdvance": 0.5308333333333334
+        },
+        {
+          "name": "BB TEAM",
+          "seed": 6,
+          "firstOpponent": "Nemiga Gaming",
+          "openingWin": 0.49410036883802855,
+          "p30": 0.12783333333333333,
+          "pOrdinary": 0.40820833333333334,
+          "pAdvance": 0.5360416666666666
+        },
+        {
+          "name": "Team Falcons",
+          "seed": 7,
+          "firstOpponent": "100 Thieves",
+          "openingWin": 0.5463523331718774,
+          "p30": 0.11345833333333333,
+          "pOrdinary": 0.34979166666666667,
+          "pAdvance": 0.46325
+        },
+        {
+          "name": "FUT ESPORTS",
+          "seed": 9,
+          "firstOpponent": "MOUZ",
+          "openingWin": 0.45733924341347104,
+          "p30": 0.155375,
+          "pOrdinary": 0.4469166666666667,
+          "pAdvance": 0.6022916666666667
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "edition": "austin",
+      "stageStart": "2025-06-12",
+      "allBo3": false,
+      "teams": [
+        "Vitality",
+        "MOUZ",
+        "Spirit",
+        "G2",
+        "The MongolZ",
+        "Aurora",
+        "Natus Vincere",
+        "Liquid",
+        "Legacy",
+        "Virtus.pro",
+        "paiN",
+        "3DMAX",
+        "FURIA",
+        "FaZe",
+        "Nemiga",
+        "Lynn Vision"
+      ],
+      "policies": {
+        "original": {
+          "card": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            3,
+            3,
+            3,
+            2,
+            3,
+            2,
+            1,
+            3,
+            3
+          ],
+          "threeZero": [
+            "Spirit",
+            "The MongolZ"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.24458333333333335,
+            "expectedHits": 3.577777777777778,
+            "deltaPP": 0,
+            "gained": 0,
+            "lost": 0,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 42748,
+                "passes": 2917,
+                "gained": 0,
+                "lost": 0,
+                "deltaPP": 0
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 42934,
+                "passes": 2945,
+                "gained": 0,
+                "lost": 0,
+                "deltaPP": 0
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 43118,
+                "passes": 2943,
+                "gained": 0,
+                "lost": 0,
+                "deltaPP": 0
+              }
+            ]
+          },
+          "actualHits": 5
+        },
+        "topSeed": {
+          "card": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            3,
+            3,
+            2,
+            3,
+            2,
+            1,
+            3,
+            3
+          ],
+          "threeZero": [
+            "Vitality",
+            "MOUZ"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.32925,
+            "expectedHits": 3.8860555555555556,
+            "deltaPP": 8.466666666666667,
+            "gained": 8157,
+            "lost": 5109,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 46425,
+                "passes": 3913,
+                "gained": 2697,
+                "lost": 1701,
+                "deltaPP": 8.3
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 46468,
+                "passes": 3912,
+                "gained": 2680,
+                "lost": 1713,
+                "deltaPP": 8.058333333333334
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 47005,
+                "passes": 4028,
+                "gained": 2780,
+                "lost": 1695,
+                "deltaPP": 9.041666666666666
+              }
+            ]
+          },
+          "actualHits": 3
+        },
+        "marginal": {
+          "card": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            3,
+            3,
+            3,
+            2,
+            3,
+            2,
+            1,
+            3,
+            3
+          ],
+          "threeZero": [
+            "Vitality",
+            "Spirit"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.34158333333333335,
+            "expectedHits": 3.9258333333333333,
+            "deltaPP": 9.7,
+            "gained": 6345,
+            "lost": 2853,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 46827,
+                "passes": 4016,
+                "gained": 2068,
+                "lost": 969,
+                "deltaPP": 9.158333333333333
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 47051,
+                "passes": 4100,
+                "gained": 2091,
+                "lost": 936,
+                "deltaPP": 9.625
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 47452,
+                "passes": 4181,
+                "gained": 2186,
+                "lost": 948,
+                "deltaPP": 10.316666666666666
+              }
+            ]
+          },
+          "actualHits": 5
+        },
+        "conditional": {
+          "card": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            3,
+            3,
+            3,
+            2,
+            3,
+            2,
+            1,
+            3,
+            3
+          ],
+          "threeZero": [
+            "Vitality",
+            "Spirit"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.34158333333333335,
+            "expectedHits": 3.9258333333333333,
+            "deltaPP": 9.7,
+            "gained": 6345,
+            "lost": 2853,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 46827,
+                "passes": 4016,
+                "gained": 2068,
+                "lost": 969,
+                "deltaPP": 9.158333333333333
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 47051,
+                "passes": 4100,
+                "gained": 2091,
+                "lost": 936,
+                "deltaPP": 9.625
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 47452,
+                "passes": 4181,
+                "gained": 2186,
+                "lost": 948,
+                "deltaPP": 10.316666666666666
+              }
+            ]
+          },
+          "actualHits": 5
+        },
+        "threshold": {
+          "card": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            3,
+            3,
+            3,
+            2,
+            3,
+            2,
+            1,
+            3,
+            3
+          ],
+          "threeZero": [
+            "Vitality",
+            "Spirit"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.34158333333333335,
+            "expectedHits": 3.9258333333333333,
+            "deltaPP": 9.7,
+            "gained": 6345,
+            "lost": 2853,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 46827,
+                "passes": 4016,
+                "gained": 2068,
+                "lost": 969,
+                "deltaPP": 9.158333333333333
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 47051,
+                "passes": 4100,
+                "gained": 2091,
+                "lost": 936,
+                "deltaPP": 9.625
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 47452,
+                "passes": 4181,
+                "gained": 2186,
+                "lost": 948,
+                "deltaPP": 10.316666666666666
+              }
+            ]
+          },
+          "actualHits": 5
+        }
+      }
+    },
+    {
+      "edition": "budapest",
+      "stageStart": "2025-12-04",
+      "allBo3": false,
+      "teams": [
+        "FURIA",
+        "Vitality",
+        "Falcons",
+        "The MongolZ",
+        "MOUZ",
+        "Spirit",
+        "G2",
+        "paiN",
+        "Natus Vincere",
+        "FaZe",
+        "B8",
+        "Imperial",
+        "PARIVISION",
+        "Liquid",
+        "Passion UA",
+        "3DMAX"
+      ],
+      "policies": {
+        "original": {
+          "card": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            3,
+            1,
+            3,
+            2,
+            3,
+            3,
+            3,
+            2,
+            3
+          ],
+          "threeZero": [
+            "Falcons",
+            "The MongolZ"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.2516388888888889,
+            "expectedHits": 3.6271666666666667,
+            "deltaPP": 0,
+            "gained": 0,
+            "lost": 0,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 43484,
+                "passes": 3007,
+                "gained": 0,
+                "lost": 0,
+                "deltaPP": 0
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 43547,
+                "passes": 3024,
+                "gained": 0,
+                "lost": 0,
+                "deltaPP": 0
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 43547,
+                "passes": 3028,
+                "gained": 0,
+                "lost": 0,
+                "deltaPP": 0
+              }
+            ]
+          },
+          "actualHits": 3
+        },
+        "topSeed": {
+          "card": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            3,
+            2,
+            3,
+            3,
+            3,
+            2,
+            3
+          ],
+          "threeZero": [
+            "FURIA",
+            "Vitality"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.22425,
+            "expectedHits": 3.5313333333333334,
+            "deltaPP": -2.738888888888889,
+            "gained": 4975,
+            "lost": 5961,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 42130,
+                "passes": 2640,
+                "gained": 1614,
+                "lost": 1981,
+                "deltaPP": -3.058333333333333
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 42328,
+                "passes": 2666,
+                "gained": 1654,
+                "lost": 2012,
+                "deltaPP": -2.9833333333333334
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 42670,
+                "passes": 2767,
+                "gained": 1707,
+                "lost": 1968,
+                "deltaPP": -2.175
+              }
+            ]
+          },
+          "actualHits": 5
+        },
+        "marginal": {
+          "card": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            3,
+            2,
+            3,
+            3,
+            3,
+            2,
+            3
+          ],
+          "threeZero": [
+            "Vitality",
+            "Falcons"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.25575,
+            "expectedHits": 3.6083333333333334,
+            "deltaPP": 0.4111111111111111,
+            "gained": 3651,
+            "lost": 3503,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 43233,
+                "passes": 3054,
+                "gained": 1235,
+                "lost": 1188,
+                "deltaPP": 0.39166666666666666
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 43222,
+                "passes": 3064,
+                "gained": 1185,
+                "lost": 1145,
+                "deltaPP": 0.3333333333333333
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 43445,
+                "passes": 3089,
+                "gained": 1231,
+                "lost": 1170,
+                "deltaPP": 0.5083333333333333
+              }
+            ]
+          },
+          "actualHits": 3
+        },
+        "conditional": {
+          "card": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            3,
+            1,
+            3,
+            2,
+            3,
+            3,
+            3,
+            2,
+            3
+          ],
+          "threeZero": [
+            "Falcons",
+            "G2"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.26130555555555557,
+            "expectedHits": 3.619972222222222,
+            "deltaPP": 0.9666666666666667,
+            "gained": 3806,
+            "lost": 3458,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 43414,
+                "passes": 3171,
+                "gained": 1304,
+                "lost": 1140,
+                "deltaPP": 1.3666666666666667
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 43410,
+                "passes": 3149,
+                "gained": 1252,
+                "lost": 1127,
+                "deltaPP": 1.0416666666666667
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 43495,
+                "passes": 3087,
+                "gained": 1250,
+                "lost": 1191,
+                "deltaPP": 0.49166666666666664
+              }
+            ]
+          },
+          "actualHits": 4
+        },
+        "threshold": {
+          "card": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            3,
+            1,
+            3,
+            2,
+            3,
+            3,
+            3,
+            2,
+            3
+          ],
+          "threeZero": [
+            "Falcons",
+            "G2"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.26130555555555557,
+            "expectedHits": 3.619972222222222,
+            "deltaPP": 0.9666666666666667,
+            "gained": 3806,
+            "lost": 3458,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 43414,
+                "passes": 3171,
+                "gained": 1304,
+                "lost": 1140,
+                "deltaPP": 1.3666666666666667
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 43410,
+                "passes": 3149,
+                "gained": 1252,
+                "lost": 1127,
+                "deltaPP": 1.0416666666666667
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 43495,
+                "passes": 3087,
+                "gained": 1250,
+                "lost": 1191,
+                "deltaPP": 0.49166666666666664
+              }
+            ]
+          },
+          "actualHits": 4
+        }
+      }
+    },
+    {
+      "edition": "cologne",
+      "stageStart": "2026-06-11",
+      "allBo3": true,
+      "teams": [
+        "Vitality",
+        "Natus Vincere",
+        "Falcons",
+        "The MongolZ",
+        "PARIVISION",
+        "Aurora",
+        "FURIA",
+        "MOUZ",
+        "FUT",
+        "Spirit",
+        "G2",
+        "BetBoom",
+        "9z",
+        "Monte",
+        "B8",
+        "Legacy"
+      ],
+      "policies": {
+        "original": {
+          "card": [
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            1,
+            0,
+            3,
+            0,
+            3,
+            3,
+            2,
+            3,
+            2,
+            3
+          ],
+          "threeZero": [
+            "MOUZ",
+            "Spirit"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.1376111111111111,
+            "expectedHits": 3.067527777777778,
+            "deltaPP": 0,
+            "gained": 0,
+            "lost": 0,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 36736,
+                "passes": 1676,
+                "gained": 0,
+                "lost": 0,
+                "deltaPP": 0
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 36521,
+                "passes": 1620,
+                "gained": 0,
+                "lost": 0,
+                "deltaPP": 0
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 37174,
+                "passes": 1658,
+                "gained": 0,
+                "lost": 0,
+                "deltaPP": 0
+              }
+            ]
+          },
+          "actualHits": 5
+        },
+        "topSeed": {
+          "card": [
+            0,
+            0,
+            1,
+            1,
+            3,
+            1,
+            1,
+            1,
+            3,
+            1,
+            3,
+            3,
+            2,
+            3,
+            2,
+            3
+          ],
+          "threeZero": [
+            "Vitality",
+            "Natus Vincere"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.12944444444444445,
+            "expectedHits": 3.0275555555555558,
+            "deltaPP": -0.8166666666666667,
+            "gained": 3689,
+            "lost": 3983,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 36304,
+                "passes": 1594,
+                "gained": 1241,
+                "lost": 1323,
+                "deltaPP": -0.6833333333333333
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 36347,
+                "passes": 1548,
+                "gained": 1235,
+                "lost": 1307,
+                "deltaPP": -0.6
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 36341,
+                "passes": 1518,
+                "gained": 1213,
+                "lost": 1353,
+                "deltaPP": -1.1666666666666667
+              }
+            ]
+          },
+          "actualHits": 3
+        },
+        "marginal": {
+          "card": [
+            0,
+            1,
+            1,
+            1,
+            3,
+            1,
+            1,
+            1,
+            3,
+            0,
+            3,
+            3,
+            2,
+            3,
+            2,
+            3
+          ],
+          "threeZero": [
+            "Vitality",
+            "Spirit"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.1520277777777778,
+            "expectedHits": 3.119361111111111,
+            "deltaPP": 1.4416666666666667,
+            "gained": 2921,
+            "lost": 2402,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 37396,
+                "passes": 1847,
+                "gained": 970,
+                "lost": 799,
+                "deltaPP": 1.425
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 37272,
+                "passes": 1809,
+                "gained": 986,
+                "lost": 797,
+                "deltaPP": 1.575
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 37629,
+                "passes": 1817,
+                "gained": 965,
+                "lost": 806,
+                "deltaPP": 1.325
+              }
+            ]
+          },
+          "actualHits": 4
+        },
+        "conditional": {
+          "card": [
+            0,
+            1,
+            1,
+            1,
+            3,
+            1,
+            1,
+            1,
+            3,
+            0,
+            3,
+            3,
+            2,
+            3,
+            2,
+            3
+          ],
+          "threeZero": [
+            "Vitality",
+            "Spirit"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.1520277777777778,
+            "expectedHits": 3.119361111111111,
+            "deltaPP": 1.4416666666666667,
+            "gained": 2921,
+            "lost": 2402,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 37396,
+                "passes": 1847,
+                "gained": 970,
+                "lost": 799,
+                "deltaPP": 1.425
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 37272,
+                "passes": 1809,
+                "gained": 986,
+                "lost": 797,
+                "deltaPP": 1.575
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 37629,
+                "passes": 1817,
+                "gained": 965,
+                "lost": 806,
+                "deltaPP": 1.325
+              }
+            ]
+          },
+          "actualHits": 4
+        },
+        "threshold": {
+          "card": [
+            0,
+            1,
+            1,
+            1,
+            3,
+            1,
+            1,
+            1,
+            3,
+            0,
+            3,
+            3,
+            2,
+            3,
+            2,
+            3
+          ],
+          "threeZero": [
+            "Vitality",
+            "Spirit"
+          ],
+          "validation": {
+            "n": 36000,
+            "passProbability": 0.1520277777777778,
+            "expectedHits": 3.119361111111111,
+            "deltaPP": 1.4416666666666667,
+            "gained": 2921,
+            "lost": 2402,
+            "perSeed": [
+              {
+                "seed": 49619,
+                "n": 12000,
+                "hits": 37396,
+                "passes": 1847,
+                "gained": 970,
+                "lost": 799,
+                "deltaPP": 1.425
+              },
+              {
+                "seed": 58403,
+                "n": 12000,
+                "hits": 37272,
+                "passes": 1809,
+                "gained": 986,
+                "lost": 797,
+                "deltaPP": 1.575
+              },
+              {
+                "seed": 66943,
+                "n": 12000,
+                "hits": 37629,
+                "passes": 1817,
+                "gained": 965,
+                "lost": 806,
+                "deltaPP": 1.325
+              }
+            ]
+          },
+          "actualHits": 4
+        }
+      }
+    }
+  ],
+  "historicTotals": {
+    "original": {
+      "passed": 2,
+      "hits": 13
+    },
+    "topSeed": {
+      "passed": 1,
+      "hits": 11
+    },
+    "marginal": {
+      "passed": 1,
+      "hits": 12
+    },
+    "conditional": {
+      "passed": 1,
+      "hits": 13
+    },
+    "threshold": {
+      "passed": 1,
+      "hits": 13
+    }
+  }
+}

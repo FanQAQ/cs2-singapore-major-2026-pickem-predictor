@@ -41,4 +41,22 @@ fs.writeFileSync(path.join(out,stage2.webFile),JSON.stringify({...stage2,teamOrd
   cardA:prior.card,cardB:prior.baseCard},null,2)+'\n');
 fs.writeFileSync(path.join(out,'singapore-stage3-data.js'),'globalThis.SingaporeStage3='+
   JSON.stringify({scenarios,stage2})+';\n');
+const sweepAudit=require('../singapore_stage3/sweep-slots.json');
+assert.equal(sweepAudit.sealedForecastSha256,createHash('sha256').update(raw).digest('hex'));
+fs.copyFileSync(path.join(root,'singapore_stage3/sweep-slots.json'),
+  path.join(out,'forecasts/singapore-stage3-sweep-2026-12-01.json'));
+const branches=scenarios.scenarios.map(s=>{
+  const audit=sweepAudit.scenarios.find(b=>b.winner===s.winner);
+  const original=audit.policies.original, swap=audit.policies.marginal;
+  assert.deepEqual(original.card,s.card);
+  assert.equal(swap.card.length,s.card.length);
+  const advancing=s.card.flatMap((slot,i)=>slot<2?[i]:[]);
+  const strongest=advancing.sort((a,b)=>s.probabilities[b][0]-s.probabilities[a][0]).slice(0,2);
+  assert.deepEqual(swap.card,s.card.map((slot,i)=>slot<2 ? Number(!strongest.includes(i)) : slot));
+  const pass=swap.validation.passProbability, officialPass=original.validation.passProbability;
+  assert(pass>0 && pass<1 && officialPass>0 && officialPass<1);
+  return {winner:s.winner,card:swap.card,pass,officialPass};
+});
+fs.writeFileSync(path.join(out,'singapore-stage3-sweep.js'),
+  'globalThis.SingaporeSweep='+JSON.stringify({branches})+';\n');
 console.log('Verified both Stage 3 fields and picks. SHA-256 '+createHash('sha256').update(raw).digest('hex'));
